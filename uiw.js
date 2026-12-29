@@ -7049,8 +7049,7 @@ var isUploadType = type => {
 
 var FileList = props => {
   var uploadType = props.uploadType,
-    _props$value = props.value,
-    value = _props$value === void 0 ? [] : _props$value,
+    value = props.value,
     _props$multiple = props.multiple,
     multiple = _props$multiple === void 0 ? false : _props$multiple,
     _props$maxNumber = props.maxNumber,
@@ -8184,7 +8183,25 @@ var react_month_picker_esm_excluded = ["prefixCls", "format", "onChange", "class
 
 
 
+/** Sets the month or year of a copy. A day that the month does not have becomes its last one. */
+function esm_changeDate(date, type, value) {
+  var result = new Date(date);
+  result[type](value);
+  if (result.getDate() !== date.getDate()) {
+    result.setDate(0);
+  }
+  return result;
+}
 var react_month_picker_esm_MONTH_LABEL = ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'];
+
+/** The month of the value, or undefined when it is not known. */
+function getPanelDate(value) {
+  if (typeof value !== 'string') return value && new Date(value);
+  var _ref = /^(\d{4})\D+(\d{1,2})(?!\d)/.exec(value) || [],
+    year = _ref[1],
+    month = _ref[2];
+  return year ? new Date(Number(year), Number(month) - 1) : undefined;
+}
 function MonthPicker(props) {
   var _popoverProps$isOpen;
   var _props$prefixCls = props.prefixCls,
@@ -8206,7 +8223,7 @@ function MonthPicker(props) {
     isOpen = _useState[0],
     setIsOpen = _useState[1];
   var disabled = inputProps.disabled;
-  var _useState2 = (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useState)(new Date()),
+  var _useState2 = (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useState)(() => getPanelDate(props.value) || new Date()),
     panelDate = _useState2[0],
     setPanelDate = _useState2[1];
   var _useState3 = (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useState)('month'),
@@ -8215,7 +8232,10 @@ function MonthPicker(props) {
   var _useState4 = (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useState)(props.value),
     date = _useState4[0],
     setDate = _useState4[1];
-  (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => setDate(props.value), [props.value]);
+  (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => {
+    setDate(props.value);
+    setPanelDate(current => getPanelDate(props.value) || current);
+  }, [props.value]);
   (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => {
     if (disabled) setIsOpen(false);
   }, [disabled]);
@@ -8235,7 +8255,7 @@ function MonthPicker(props) {
   }
   function handleSelectedDate(type, num, paging) {
     if (disabled) return;
-    var curPanelDate = new Date(new Date(panelDate)[type](num));
+    var curPanelDate = esm_changeDate(panelDate, type, num);
     if (!paging) {
       setType('month');
     }
@@ -8266,7 +8286,7 @@ function MonthPicker(props) {
             setType(captionType);
           } else {
             var year = new Date(panelDate).getFullYear();
-            var curPanelDate = new Date(new Date(panelDate).setFullYear(captionType === 'next' ? year + 1 : year - 1));
+            var curPanelDate = esm_changeDate(panelDate, 'setFullYear', captionType === 'next' ? year + 1 : year - 1);
             setPanelDate(curPanelDate);
           }
         }
