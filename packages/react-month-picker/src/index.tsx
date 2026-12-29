@@ -42,6 +42,13 @@ const MONTH_LABEL = [
   '十二月',
 ];
 
+/** The month of the value, or undefined when it is not known. */
+function getPanelDate(value: MonthPickerProps['value']) {
+  if (typeof value !== 'string') return value && new Date(value);
+  const [, year, month] = /^(\d{4})\D+(\d{1,2})(?!\d)/.exec(value) || [];
+  return year ? new Date(Number(year), Number(month) - 1) : undefined;
+}
+
 export default function MonthPicker(props: MonthPickerProps) {
   const {
     prefixCls = 'w-monthpicker',
@@ -57,11 +64,14 @@ export default function MonthPicker(props: MonthPickerProps) {
 
   const [isOpen, setIsOpen] = useState(false);
   const disabled = inputProps.disabled;
-  const [panelDate, setPanelDate] = useState(new Date());
+  const [panelDate, setPanelDate] = useState(() => getPanelDate(props.value) || new Date());
   const [type, setType] = useState('month');
   const [date, setDate] = useState(props.value);
 
-  useEffect(() => setDate(props.value), [props.value]);
+  useEffect(() => {
+    setDate(props.value);
+    setPanelDate((current) => getPanelDate(props.value) || current);
+  }, [props.value]);
   useEffect(() => {
     if (disabled) setIsOpen(false);
   }, [disabled]);
