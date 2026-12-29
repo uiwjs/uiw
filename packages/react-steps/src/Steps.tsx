@@ -50,7 +50,7 @@ function InternalSteps<T>(props: StepsProps<T>) {
 
   return (
     <div className={classString} style={style} {...resetProps} ref={warpRef}>
-      {React.Children.map(children, (child: any, index) => {
+      {filteredChildren.map((child: any, index) => {
         const childProps = {
           stepNumber: `${index + 1}`,
           prefixCls,
