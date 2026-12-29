@@ -17,6 +17,16 @@ export interface MonthPickerProps extends IProps, Omit<InputProps, 'value' | 'on
   onChange?: (date?: Date, formatDate?: string) => void;
 }
 
+/** Sets the month or year of a copy. A day that the month does not have becomes its last one. */
+function changeDate(date: Date, type: 'setMonth' | 'setFullYear', value: number) {
+  const result = new Date(date);
+  result[type](value);
+  if (result.getDate() !== date.getDate()) {
+    result.setDate(0);
+  }
+  return result;
+}
+
 const MONTH_LABEL = [
   '一月',
   '二月',
@@ -79,7 +89,7 @@ export default function MonthPicker(props: MonthPickerProps) {
 
   function handleSelectedDate(type: 'setMonth' | 'setFullYear', num: number, paging?: boolean) {
     if (disabled) return;
-    const curPanelDate = new Date(new Date(panelDate)[type](num));
+    const curPanelDate = changeDate(panelDate, type, num);
     if (!paging) {
       setType('month');
     }
@@ -112,9 +122,7 @@ export default function MonthPicker(props: MonthPickerProps) {
                 setType(captionType);
               } else {
                 const year = new Date(panelDate).getFullYear();
-                const curPanelDate = new Date(
-                  new Date(panelDate).setFullYear(captionType === 'next' ? year + 1 : year - 1),
-                );
+                const curPanelDate = changeDate(panelDate, 'setFullYear', captionType === 'next' ? year + 1 : year - 1);
                 setPanelDate(curPanelDate);
               }
             }}
