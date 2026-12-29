@@ -5665,7 +5665,7 @@ var CheckboxGroup = /*#__PURE__*/(external_root_React_commonjs2_react_commonjs_r
           var checked = e.target.checked;
           var include = valueRef.current.includes(element.props.value);
           if (!include && checked) {
-            valueRef.current.push(element.props.value);
+            valueRef.current = [...valueRef.current, element.props.value];
           } else if (include && !checked) {
             valueRef.current = valueRef.current.filter(val => val !== element.props.value);
           }
@@ -10789,7 +10789,8 @@ function TableTr(props) {
             };
             if (render[keyName.key]) {
               var child = render[keyName.key](trData[keyName.key], keyName.key, trData, rowNum, colNum);
-              if (/*#__PURE__*/(external_root_React_commonjs2_react_commonjs_react_amd_react_default()().isValidElement)(child)) {
+              // Everything but an object with the props of the cell is its content
+              if (!child || typeof child !== 'object' || /*#__PURE__*/(external_root_React_commonjs2_react_commonjs_react_amd_react_default()().isValidElement)(child) || Array.isArray(child)) {
                 objs.children = child;
               } else {
                 if (child.props) {
@@ -10798,7 +10799,7 @@ function TableTr(props) {
                   });
                   if (child.props.rowSpan === 0 || child.props.colSpan === 0) return null;
                 }
-                if (child.children) {
+                if (child.children !== undefined) {
                   objs.children = child.children;
                 }
               }
