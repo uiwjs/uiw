@@ -84,27 +84,23 @@ export default function Calendar(props: CalendarProps) {
   const [panelDate, setPanelDate] = useState<Date>(props.panelDate || new Date());
 
   useEffect(() => {
-    if (props.panelDate !== panelDate) {
-      setPanelDate(panelDate);
+    if (props.panelDate) {
+      setPanelDate(props.panelDate);
     }
-  }, [props.panelDate]);
+    // Compared by day, since the date is often a new object in each render
+  }, [props.panelDate?.toDateString()]);
 
   function handlePaging(type: 'prev' | 'next' | 'today') {
-    let currentDate = new Date();
-    if (type === 'today') {
-      currentDate = today || new Date();
-    } else {
-      const month = panelDate.getMonth();
-      if (panelDate && type === 'prev') {
-        panelDate.setMonth(month - 1);
+    const currentDate = new Date(type === 'today' ? today : panelDate);
+    if (type !== 'today') {
+      currentDate.setMonth(panelDate.getMonth() + (type === 'prev' ? -1 : 1));
+      if (currentDate.getDate() !== panelDate.getDate()) {
+        // The month is too short for this day, use its last one
+        currentDate.setDate(0);
       }
-      if (panelDate && type === 'next') {
-        panelDate.setMonth(month + 1);
-      }
-      currentDate = panelDate;
     }
-    setPanelDate(new Date(currentDate));
-    onPaging && onPaging(type, currentDate!.getMonth() + 1, currentDate);
+    setPanelDate(currentDate);
+    onPaging && onPaging(type, currentDate.getMonth() + 1, currentDate);
   }
 
   const titleLable = useMemo(
@@ -122,7 +118,7 @@ export default function Calendar(props: CalendarProps) {
         <Icon type="down" onClick={() => handlePaging('next')} />
       </div>
     ),
-    [prefixCls, todayLabel],
+    [prefixCls, todayLabel, today, panelDate, onPaging],
   );
 
   return (
