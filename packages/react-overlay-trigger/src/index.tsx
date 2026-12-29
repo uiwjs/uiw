@@ -199,15 +199,16 @@ export default React.forwardRef<OverlayTriggerRef, OverlayTriggerProps>((props, 
     clearTimeouts();
     hoverStateRef.current = 'show';
 
+    if ((props.children as JSX.Element)?.props.disabled) return;
+
     const delay = normalizeDelay(props.delay);
-    if (!delay.show && !(props.children as JSX.Element)?.props.disabled) {
+    if (!delay.show) {
       show();
       return;
     }
     const handle = window.setTimeout(() => {
       if (hoverStateRef.current === 'show') show();
     }, delay.show);
-    clearTimeout(handle);
     timeoutRef.current.push(handle);
   }
 
