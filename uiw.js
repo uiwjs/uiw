@@ -5225,7 +5225,7 @@ function Cascader(props) {
       });
       setSearchOption(tempOptions);
     }
-  }, [onSearch]);
+  }, [onSearch, props.option]);
   var _iteratorOption = function iteratorOption(options, cb, opts) {
     if (opts === void 0) {
       opts = [];
@@ -5253,7 +5253,7 @@ function Cascader(props) {
       });
       setSelectedValue(valueTemp);
     }
-  }, [value]);
+  }, [value, props.option]);
   function onVisibleChange(isOpen) {
     setInnerIsOpen(isOpen);
   }
@@ -12170,10 +12170,10 @@ function SearchTagInput(props) {
     onChange == null || onChange(selectedAll, selectd, isChecked);
   };
   var removeSelectItem = index => {
-    var selectedOption = optionRef.current;
+    var selectedOption = [...optionRef.current];
     var curreentItem = selectedOption[index];
     selectedOption.splice(index, 1);
-    handleSelectChange([...selectedOption], curreentItem, false);
+    handleSelectChange(selectedOption, curreentItem, false);
   };
   function handleInputChange(value) {
     setInnerIsOpen(true);
