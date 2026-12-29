@@ -5225,7 +5225,7 @@ function Cascader(props) {
       });
       setSearchOption(tempOptions);
     }
-  }, [onSearch]);
+  }, [onSearch, props.option]);
   var _iteratorOption = function iteratorOption(options, cb, opts) {
     if (opts === void 0) {
       opts = [];
@@ -5253,7 +5253,7 @@ function Cascader(props) {
       });
       setSelectedValue(valueTemp);
     }
-  }, [value]);
+  }, [value, props.option]);
   function onVisibleChange(isOpen) {
     setInnerIsOpen(isOpen);
   }
@@ -5296,6 +5296,7 @@ function Cascader(props) {
     }
     var value = e.target.value;
     onSearch && handelSearch(value);
+    typeof onSearch === 'function' && onSearch(value);
   };
   var widths = (style == null ? void 0 : style.width) * 0.7 || undefined;
   var trigger = (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useMemo)(() => {
@@ -12457,10 +12458,20 @@ function SearchTree(props) {
     _hiddenNodeForSeach(options);
     selectedOptionSet([...options]);
   };
+
+  // The input also reports an unchanged text, for example when the dropdown closes
+  var lastSearch = (external_root_React_commonjs2_react_commonjs_react_amd_react_default()().useRef)('');
+  var handleSearch = searchValue => {
+    selectedSearch(searchValue);
+    if (searchValue !== lastSearch.current) {
+      lastSearch.current = searchValue;
+      onSearch == null || onSearch(searchValue);
+    }
+  };
   return /*#__PURE__*/(0,react_jsx_runtime_production_min_namespaceFn().jsx)(esm_SearchTagInput, react_search_tree_node_modules_babel_runtime_helpers_esm_extends_extends({}, other, {
     emptyOption: isEmpty && (emptyOption || true),
     selectCloseDrop: !multiple,
-    onSearch: selectedSearch,
+    onSearch: handleSearch,
     onChange: selectedChange,
     values: selectedValues,
     options: selectedOptions,
@@ -12551,6 +12562,7 @@ function Transfer(props) {
   (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => {
     if (value) {
       rightOpionSet(value || []);
+      selectOption.clear();
       value == null || value.forEach(selectd => selectOption.set(selectd.key, selectd.label));
       hiddenNode(child => !!(value != null && value.find(selectd => child.key === selectd.key)));
     }
