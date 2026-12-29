@@ -7484,7 +7484,7 @@ function Form(props, ref) {
       if (env && env.persist && typeof env.persist === 'function') env.persist();
       setData(react_form_node_modules_babel_runtime_helpers_esm_extends_extends({}, data, nextState));
       if (cb) {
-        cb(env);
+        cb(env, list);
       }
       onChange && onChange(react_form_node_modules_babel_runtime_helpers_esm_extends_extends({}, data, nextState));
     };
@@ -10109,7 +10109,7 @@ function InternalSteps(props) {
     style: style
   }, resetProps, {
     ref: warpRef,
-    children: (external_root_React_commonjs2_react_commonjs_react_amd_react_default()().Children).map(children, (child, index) => {
+    children: filteredChildren.map((child, index) => {
       var childProps = react_steps_node_modules_babel_runtime_helpers_esm_extends_extends({
         stepNumber: "" + (index + 1),
         prefixCls,
