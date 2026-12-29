@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react';
+import React from 'react';
 import { IProps, HTMLDivProps, HTMLLiProps } from '@uiw/utils';
 import './style/time-picker.less';
 
@@ -44,7 +44,7 @@ export default function TimePickerPanel(props: TimePickerPanelProps) {
     onSelected,
     ...other
   } = props;
-  const disableds = useRef<number[]>([]);
+  const disableds: number[] = [];
   function getMaybeNumber() {
     if (date && type) {
       return new Date(date)[`get${type}` as 'getHours' | 'getMinutes' | 'getSeconds']();
@@ -55,7 +55,7 @@ export default function TimePickerPanel(props: TimePickerPanelProps) {
     if (!date) return;
     const currentDate = new Date(date);
     currentDate[`set${type}` as 'setHours' | 'setMinutes' | 'setSeconds'](num);
-    onSelected && onSelected(type, num, disableds.current, currentDate);
+    onSelected && onSelected(type, num, disableds, currentDate);
   }
   function getDisabledItem(num: number) {
     const disabled = props[`disabled${type}` as 'disabledHours' | 'disabledMinutes' | 'disabledSeconds'];
@@ -72,18 +72,13 @@ export default function TimePickerPanel(props: TimePickerPanelProps) {
       }
     }
   }
-  const data = useMemo(() => {
-    return [...Array(count)]
-      .map((_, idx) => {
-        const disabled = getDisabledItem(idx);
-        if (disabled) disableds.current.push(idx);
-        return {
-          count: idx,
-          disabled: getDisabledItem(idx),
-        };
-      })
-      .filter((item) => (hideDisabled && item.disabled ? false : true));
-  }, [hideDisabled]);
+  const data = [...Array(count)]
+    .map((_, idx) => {
+      const disabled = getDisabledItem(idx);
+      if (disabled) disableds.push(idx);
+      return { count: idx, disabled };
+    })
+    .filter((item) => (hideDisabled && item.disabled ? false : true));
 
   return (
     <div className={`${prefixCls}-spinner`} {...other}>
