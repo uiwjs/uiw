@@ -40,7 +40,7 @@ export const CheckboxGroup = React.forwardRef<HTMLDivElement, CheckboxGroupPorps
               const checked = e.target.checked;
               const include = valueRef.current.includes(element.props.value);
               if (!include && checked) {
-                valueRef.current.push(element.props.value);
+                valueRef.current = [...valueRef.current, element.props.value];
               } else if (include && !checked) {
                 valueRef.current = valueRef.current.filter((val) => val !== element.props.value);
               }
