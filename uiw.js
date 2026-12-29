@@ -5225,7 +5225,7 @@ function Cascader(props) {
       });
       setSearchOption(tempOptions);
     }
-  }, [onSearch, props.option]);
+  }, [onSearch]);
   var _iteratorOption = function iteratorOption(options, cb, opts) {
     if (opts === void 0) {
       opts = [];
@@ -5253,7 +5253,7 @@ function Cascader(props) {
       });
       setSelectedValue(valueTemp);
     }
-  }, [value, props.option]);
+  }, [value]);
   function onVisibleChange(isOpen) {
     setInnerIsOpen(isOpen);
   }
