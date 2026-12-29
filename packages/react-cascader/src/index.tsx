@@ -63,7 +63,7 @@ function Cascader(props: CascaderProps) {
       });
       setSearchOption(tempOptions);
     }
-  }, [onSearch]);
+  }, [onSearch, props.option]);
 
   const iteratorOption = (
     options: Array<OptionType>,
@@ -91,7 +91,7 @@ function Cascader(props: CascaderProps) {
       });
       setSelectedValue(valueTemp);
     }
-  }, [value]);
+  }, [value, props.option]);
 
   function onVisibleChange(isOpen: boolean) {
     setInnerIsOpen(isOpen);
