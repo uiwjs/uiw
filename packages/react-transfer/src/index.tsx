@@ -65,6 +65,7 @@ function Transfer(props: TransferProps) {
     if (value) {
       rightOpionSet(value || []);
 
+      selectOption.clear();
       value?.forEach((selectd) => selectOption.set(selectd.key, selectd.label));
       hiddenNode((child) => !!value?.find((selectd) => child.key === selectd.key));
     }
