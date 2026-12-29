@@ -110,17 +110,17 @@ module.exports = __WEBPACK_EXTERNAL_MODULE__3__;
 /******/ 	});
 /************************************************************************/
 /******/ 	// The module cache
-/******/ 	const __webpack_module_cache__ = {};
+/******/ 	var __webpack_module_cache__ = {};
 /******/ 	
 /******/ 	// The require function
 /******/ 	function __webpack_require__(moduleId) {
 /******/ 		// Check if module is in cache
-/******/ 		const cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		var cachedModule = __webpack_module_cache__[moduleId];
 /******/ 		if (cachedModule !== undefined) {
 /******/ 			return cachedModule.exports;
 /******/ 		}
 /******/ 		// Create a new module (and put it into the cache)
-/******/ 		const module = __webpack_module_cache__[moduleId] = {
+/******/ 		var module = __webpack_module_cache__[moduleId] = {
 /******/ 			// no module.id needed
 /******/ 			// no module.loaded needed
 /******/ 			exports: {}
@@ -137,7 +137,7 @@ module.exports = __WEBPACK_EXTERNAL_MODULE__3__;
 /******/ 	/* webpack/runtime/compat get default export */
 /******/ 	// getDefaultExport function for compatibility with non-harmony modules
 /******/ 	__webpack_require__.n = (module) => {
-/******/ 		const getter = module && module.__esModule ?
+/******/ 		var getter = module && module.__esModule ?
 /******/ 			() => (module['default']) :
 /******/ 			() => (module);
 /******/ 		__webpack_require__.d(getter, { a: getter });
@@ -176,10 +176,7 @@ module.exports = __WEBPACK_EXTERNAL_MODULE__3__;
 /******/ 	
 /******/ 	/* webpack/runtime/make namespace object */
 /******/ 	// define __esModule on exports
-/******/ 	__webpack_require__.r = (exports) => {
-/******/ 		Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
-/******/ 		Object.defineProperty(exports, '__esModule', { value: true });
-/******/ 	};
+/******/ 	__webpack_require__.r = (exports) => (Object.defineProperties(exports, { [Symbol.toStringTag]: { value: 'Module' }, __esModule: { value: true } }));
 /******/ 	
 /************************************************************************/
 let __webpack_exports__ = {};
@@ -295,7 +292,7 @@ var react_jsx_runtime_production_min_namespaceFn = /*#__PURE__*/__webpack_requir
  * This source code is licensed under the MIT license found in the
  * LICENSE file in the root directory of this source tree.
  */
-var f=(external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn()),k=Symbol.for("react.element"),l=Symbol.for("react.fragment"),m=Object.prototype.hasOwnProperty,n=f.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED.ReactCurrentOwner,p={key:!0,ref:!0,__self:!0,__source:!0};
+var f=(external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn(1)),k=Symbol.for("react.element"),l=Symbol.for("react.fragment"),m=Object.prototype.hasOwnProperty,n=f.__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED.ReactCurrentOwner,p={key:!0,ref:!0,__self:!0,__source:!0};
 function q(c,a,g){var b,d={},e=null,h=null;void 0!==g&&(e=""+g);void 0!==a.key&&(e=""+a.key);void 0!==a.ref&&(h=a.ref);for(b in a)m.call(a,b)&&!p.hasOwnProperty(b)&&(d[b]=a[b]);if(c&&c.defaultProps)for(b in a=c.defaultProps,a)void 0===d[b]&&(d[b]=a[b]);return{$$typeof:k,type:c,key:e,ref:h,props:d,_owner:n.current}}exports.Fragment=l;exports.jsx=q;exports.jsxs=q;
 
 });
@@ -312,8 +309,9 @@ if (true) {
 });
 
 // EXTERNAL MODULE: external {"root":"React","commonjs2":"react","commonjs":"react","amd":"react"}
-var external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn = () => {
-	return __webpack_require__(442);
+let external_root_React_commonjs2_react_commonjs_react_amd_react_;
+const external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn = (external_root_React_commonjs2_react_commonjs_react_amd_react__uncached) => {
+	return external_root_React_commonjs2_react_commonjs_react_amd_react__uncached ? __webpack_require__(442) : external_root_React_commonjs2_react_commonjs_react_amd_react_ || (external_root_React_commonjs2_react_commonjs_react_amd_react_ = __webpack_require__(442));
 };
 
 ;// ../react-affix/node_modules/@babel/runtime/helpers/esm/objectWithoutPropertiesLoose.js
@@ -3189,7 +3187,7 @@ var normalizeDelay = delay => delay && typeof delay === 'object' ? delay : {
     }
     return {};
   }
-  ;(0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => {
+  (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => {
     if (isClickOutside && isOpen) {
       document && document.addEventListener('mousedown', handleClickOutside);
       window.addEventListener('resize', handleResize);
@@ -4327,6 +4325,7 @@ var react_calendar_esm_excluded = ["prefixCls", "className", "style", "today", "
 
 var esm_MONTH_LABEL = ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'];
 function Calendar(props) {
+  var _props$panelDate;
   var _props$prefixCls = props.prefixCls,
     prefixCls = _props$prefixCls === void 0 ? 'w-calendar' : _props$prefixCls,
     className = props.className,
@@ -4350,25 +4349,21 @@ function Calendar(props) {
     panelDate = _useState[0],
     setPanelDate = _useState[1];
   (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => {
-    if (props.panelDate !== panelDate) {
-      setPanelDate(panelDate);
+    if (props.panelDate) {
+      setPanelDate(props.panelDate);
     }
-  }, [props.panelDate]);
+    // Compared by day, since the date is often a new object in each render
+  }, [(_props$panelDate = props.panelDate) == null ? void 0 : _props$panelDate.toDateString()]);
   function handlePaging(type) {
-    var currentDate = new Date();
-    if (type === 'today') {
-      currentDate = today || new Date();
-    } else {
-      var month = panelDate.getMonth();
-      if (panelDate && type === 'prev') {
-        panelDate.setMonth(month - 1);
+    var currentDate = new Date(type === 'today' ? today : panelDate);
+    if (type !== 'today') {
+      currentDate.setMonth(panelDate.getMonth() + (type === 'prev' ? -1 : 1));
+      if (currentDate.getDate() !== panelDate.getDate()) {
+        // The month is too short for this day, use its last one
+        currentDate.setDate(0);
       }
-      if (panelDate && type === 'next') {
-        panelDate.setMonth(month + 1);
-      }
-      currentDate = panelDate;
     }
-    setPanelDate(new Date(currentDate));
+    setPanelDate(currentDate);
     onPaging && onPaging(type, currentDate.getMonth() + 1, currentDate);
   }
   var titleLable = (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useMemo)(() => /*#__PURE__*/(0,react_jsx_runtime_production_min_namespaceFn().jsx)("div", {
@@ -4388,7 +4383,7 @@ function Calendar(props) {
       type: "down",
       onClick: () => handlePaging('next')
     })]
-  }), [prefixCls, todayLabel]);
+  }), [prefixCls, todayLabel, today, panelDate, onPaging]);
   return /*#__PURE__*/(0,react_jsx_runtime_production_min_namespaceFn().jsxs)("div", {
     className: cls,
     style: style,
@@ -5465,7 +5460,7 @@ var RadioAbstract = /*#__PURE__*/(external_root_React_commonjs2_react_commonjs_r
   if (prChecked !== prevChecked) {
     setPrevChecked(prChecked);
   }
-  ;(0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useMemo)(() => {
+  (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useMemo)(() => {
     if (prChecked !== prevChecked) {
       setChecked(prChecked);
     }
@@ -5590,7 +5585,7 @@ var RadioButton = /*#__PURE__*/(external_root_React_commonjs2_react_commonjs_rea
   if (prChecked !== prevChecked) {
     setPrevChecked(prChecked);
   }
-  ;(0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useMemo)(() => {
+  (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useMemo)(() => {
     if (prChecked !== prevChecked) {
       setChecked(prChecked);
     }
@@ -5911,7 +5906,7 @@ function InternalCollapse(props, ref) {
     }
     setActiveKey(keys);
   }
-  ;(0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useMemo)(() => {
+  (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useMemo)(() => {
     if (propsActiveKey !== activeKey) {
       setActiveKey(toArray(propsActiveKey));
     }
@@ -8813,7 +8808,7 @@ function InternalPinCode(props, ref) {
       input[idx - 1].focus();
     }
   }
-  ;(0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => {
+  (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => {
     if (values !== value) {
       onChange(values);
     }
@@ -9162,7 +9157,7 @@ function Rate(props) {
   if (defValue !== prevValue) {
     setPrevValue(defValue);
   }
-  ;(0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useMemo)(() => {
+  (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useMemo)(() => {
     if (value !== prevValue) {
       setValue(defValue);
     }
@@ -9546,7 +9541,7 @@ function SearchSelect(props) {
       setSelectedLabel(selectedValue[0].label);
     }
   }
-  ;(external_root_React_commonjs2_react_commonjs_react_amd_react_default()().useEffect)(() => {
+  (external_root_React_commonjs2_react_commonjs_react_amd_react_default()().useEffect)(() => {
     var _tagContentRef$curren;
     if ((_tagContentRef$curren = tagContentRef.current) != null && _tagContentRef$curren.clientWidth) {
       var _tagContentRef$curren2;
