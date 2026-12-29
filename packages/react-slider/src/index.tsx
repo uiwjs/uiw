@@ -273,8 +273,7 @@ export default function Slider(props: SliderProps) {
             if (!mark) {
               return <div> {getLabelValue(stepValue)} </div>;
             }
-            const other = typeof mark === 'object' ? mark : {};
-            delete other.label;
+            const { label, ...other } = typeof mark === 'object' ? mark : ({} as SliderMarks);
             return <div {...other}> {getLabelValue(stepValue)} </div>;
           }}
         />
