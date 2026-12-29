@@ -10090,7 +10090,7 @@ function InternalSteps(props) {
     setLastStepOffsetWidth = _useState[1];
   var filteredChildren = (external_root_React_commonjs2_react_commonjs_react_amd_react_default()().Children).toArray(children).filter(c => !!c);
   var lastIndex = filteredChildren.length - 1; // 最后一个节点的索引数字
-  var classString = [prefixCls, prefixCls + "-" + direction, !!progressDot ? prefixCls + "-dot" : null].filter(Boolean).join(' ').trim();
+  var classString = [prefixCls, className, prefixCls + "-" + direction, !!progressDot ? prefixCls + "-dot" : null].filter(Boolean).join(' ').trim();
   (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => calcStepOffsetWidth());
 
   // 计算每一步的宽度
