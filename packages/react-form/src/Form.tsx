@@ -172,7 +172,7 @@ function Form<T>(props: FormProps<T>, ref: React.ForwardedRef<FormRefType | unde
     name: string,
     validator: FormFieldsProps<T>['validator'],
     element?: React.ReactElement,
-    cb?: (env: React.BaseSyntheticEvent<HTMLInputElement>) => void,
+    cb?: FormElementProps['onChange'],
   ) {
     return (env: React.BaseSyntheticEvent<HTMLInputElement>, list?: string[]) => {
       let value = env && env.target && 'value' in env.target ? env.target.value : env;
@@ -198,7 +198,7 @@ function Form<T>(props: FormProps<T>, ref: React.ForwardedRef<FormRefType | unde
       if (env && env.persist && typeof env.persist === 'function') env.persist();
       setData({ ...data, ...nextState });
       if (cb) {
-        cb(env);
+        cb(env, list);
       }
       onChange && onChange({ ...data, ...nextState });
     };
