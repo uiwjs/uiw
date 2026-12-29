@@ -4151,6 +4151,15 @@ var react_date_picker_esm_excluded = ["prefixCls", "className", "weekday", "week
 
 
 var MONTH_LABEL = ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'];
+/** Sets the month or year of a copy. A day that the month does not have becomes its last one. */
+function changeDate(date, type, value) {
+  var result = new Date(date);
+  result[type](value);
+  if (result.getDate() !== date.getDate()) {
+    result.setDate(0);
+  }
+  return result;
+}
 function DatePicker(props) {
   var _props$prefixCls = props.prefixCls,
     prefixCls = _props$prefixCls === void 0 ? 'w-datepicker' : _props$prefixCls,
@@ -4196,15 +4205,14 @@ function DatePicker(props) {
       }
       setType(curType);
     } else {
-      var currentDate = new Date(selectPanelDate);
-      var month = currentDate.getMonth();
+      var month = selectPanelDate.getMonth();
       if (curType === 'prev') {
         month -= 1;
       }
       if (curType === 'next') {
         month += 1;
       }
-      currentDate.setMonth(month);
+      var currentDate = changeDate(selectPanelDate, 'setMonth', month);
       if (curType === 'prev' || curType === 'next') {
         onPanelChange && onPanelChange(new Date(currentDate), curType);
       }
@@ -4219,10 +4227,10 @@ function DatePicker(props) {
     onChange && onChange(new Date(selectPanelDate));
   }
   function onSelectedDate(type, month, paging) {
-    (selectPanelDate || new Date())[type](month);
-    setSelectPanelDate(new Date(selectPanelDate));
+    var currentDate = changeDate(selectPanelDate, type, month);
+    setSelectPanelDate(currentDate);
     setType('day');
-    onChange && onChange(new Date(selectPanelDate));
+    onChange && onChange(new Date(currentDate));
   }
   return /*#__PURE__*/(0,react_jsx_runtime_production_min_namespaceFn().jsxs)("div", react_date_picker_node_modules_babel_runtime_helpers_esm_extends_extends({
     className: [prefixCls, className].filter(Boolean).join(' ').trim()
@@ -8628,7 +8636,7 @@ function Pagination(props) {
     }
     data.push({
       type: 'next',
-      disabled: current === count
+      disabled: current >= count
     });
     return data;
     // return [
@@ -10101,7 +10109,8 @@ function Dots(props) {
 ;// ../react-slider/esm/index.js
 
 
-var react_slider_esm_excluded = ["prefixCls", "value", "min", "max", "dots", "step", "disabled", "progress", "tooltip", "className", "marks", "renderMarks", "vertical", "onChange"];
+var react_slider_esm_excluded = ["prefixCls", "value", "min", "max", "dots", "step", "disabled", "progress", "tooltip", "className", "marks", "renderMarks", "vertical", "onChange"],
+  esm_excluded2 = ["label"];
 
 
 
@@ -10338,8 +10347,9 @@ function Slider(props) {
             children: [" ", getLabelValue(stepValue), " "]
           });
         }
-        var other = typeof mark === 'object' ? mark : {};
-        delete other.label;
+        var _ref = typeof mark === 'object' ? mark : {},
+          label = _ref.label,
+          other = react_slider_node_modules_babel_runtime_helpers_esm_objectWithoutPropertiesLoose_objectWithoutPropertiesLoose(_ref, esm_excluded2);
         return /*#__PURE__*/(0,react_jsx_runtime_production_min_namespaceFn().jsxs)("div", react_slider_node_modules_babel_runtime_helpers_esm_extends_extends({}, other, {
           children: [" ", getLabelValue(stepValue), " "]
         }));
