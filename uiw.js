@@ -8184,15 +8184,6 @@ var react_month_picker_esm_excluded = ["prefixCls", "format", "onChange", "class
 
 
 
-/** Sets the month or year of a copy. A day that the month does not have becomes its last one. */
-function esm_changeDate(date, type, value) {
-  var result = new Date(date);
-  result[type](value);
-  if (result.getDate() !== date.getDate()) {
-    result.setDate(0);
-  }
-  return result;
-}
 var react_month_picker_esm_MONTH_LABEL = ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'];
 function MonthPicker(props) {
   var _popoverProps$isOpen;
@@ -8244,7 +8235,7 @@ function MonthPicker(props) {
   }
   function handleSelectedDate(type, num, paging) {
     if (disabled) return;
-    var curPanelDate = esm_changeDate(panelDate, type, num);
+    var curPanelDate = new Date(new Date(panelDate)[type](num));
     if (!paging) {
       setType('month');
     }
@@ -8275,7 +8266,7 @@ function MonthPicker(props) {
             setType(captionType);
           } else {
             var year = new Date(panelDate).getFullYear();
-            var curPanelDate = esm_changeDate(panelDate, 'setFullYear', captionType === 'next' ? year + 1 : year - 1);
+            var curPanelDate = new Date(new Date(panelDate).setFullYear(captionType === 'next' ? year + 1 : year - 1));
             setPanelDate(curPanelDate);
           }
         }
