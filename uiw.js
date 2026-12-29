@@ -281,6 +281,19 @@ __webpack_require__.d(__webpack_exports__, {
   randomid: () => (/* reexport */ randomid)
 });
 
+// MODULE: ../../node_modules/react-dom/client.js
+var client_namespaceFn = /*#__PURE__*/__webpack_require__.cw((__unused_webpack_module, exports) => {
+
+
+var m = (external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_namespaceFn(1));
+if (true) {
+  exports.createRoot = m.createRoot;
+  exports.hydrateRoot = m.hydrateRoot;
+} else // removed by dead control flow
+{ var i; }
+
+});
+
 // MODULE: ../../node_modules/react/cjs/react-jsx-runtime.production.min.js
 var react_jsx_runtime_production_min_namespaceFn = /*#__PURE__*/__webpack_require__.cw((__unused_webpack_module, exports) => {
 /**
@@ -312,6 +325,12 @@ if (true) {
 let external_root_React_commonjs2_react_commonjs_react_amd_react_;
 const external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn = (external_root_React_commonjs2_react_commonjs_react_amd_react__uncached) => {
 	return external_root_React_commonjs2_react_commonjs_react_amd_react__uncached ? __webpack_require__(442) : external_root_React_commonjs2_react_commonjs_react_amd_react_ || (external_root_React_commonjs2_react_commonjs_react_amd_react_ = __webpack_require__(442));
+};
+
+// EXTERNAL MODULE: external {"root":"ReactDOM","commonjs2":"react-dom","commonjs":"react-dom","amd":"react-dom"}
+let external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_;
+const external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_namespaceFn = (external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom__uncached) => {
+	return external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom__uncached ? __webpack_require__(3) : external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_ || (external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_ = __webpack_require__(3));
 };
 
 ;// ../react-affix/node_modules/@babel/runtime/helpers/esm/objectWithoutPropertiesLoose.js
@@ -731,9 +750,10 @@ function removeClass_removeClass(element, className) {
     element.setAttribute('class', replaceClassName(element.className && element.className.baseVal || '', className));
   }
 }
-// EXTERNAL MODULE: external {"root":"ReactDOM","commonjs2":"react-dom","commonjs":"react-dom","amd":"react-dom"}
-var external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_ = __webpack_require__(3);
-var external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_default = /*#__PURE__*/__webpack_require__.n(external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_);
+;// EXTERNAL MODULE: external {"root":"ReactDOM","commonjs2":"react-dom","commonjs":"react-dom","amd":"react-dom"}
+external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_namespaceFn();
+
+function external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_default() { return external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_default.c || (external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_default.c = __webpack_require__.n(external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_namespaceFn())); }
 ;// ../../node_modules/react-transition-group/esm/config.js
 /* harmony default export */ const config = ({
   disabled: false
@@ -975,7 +995,7 @@ var Transition = /*#__PURE__*/function (_React$Component) {
 
       if (nextStatus === ENTERING) {
         if (this.props.unmountOnExit || this.props.mountOnEnter) {
-          var node = this.props.nodeRef ? this.props.nodeRef.current : external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_default().findDOMNode(this); // https://github.com/reactjs/react-transition-group/pull/749
+          var node = this.props.nodeRef ? this.props.nodeRef.current : (external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_default()().findDOMNode)(this); // https://github.com/reactjs/react-transition-group/pull/749
           // With unmountOnExit or mountOnEnter, the enter animation should happen at the transition between `exited` and `entering`.
           // To make the animation happen,  we have to separate each rendering and avoid being processed as batched.
 
@@ -999,7 +1019,7 @@ var Transition = /*#__PURE__*/function (_React$Component) {
     var enter = this.props.enter;
     var appearing = this.context ? this.context.isMounting : mounting;
 
-    var _ref2 = this.props.nodeRef ? [appearing] : [external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_default().findDOMNode(this), appearing],
+    var _ref2 = this.props.nodeRef ? [appearing] : [(external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_default()().findDOMNode)(this), appearing],
         maybeNode = _ref2[0],
         maybeAppearing = _ref2[1];
 
@@ -1037,7 +1057,7 @@ var Transition = /*#__PURE__*/function (_React$Component) {
 
     var exit = this.props.exit;
     var timeouts = this.getTimeouts();
-    var maybeNode = this.props.nodeRef ? undefined : external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_default().findDOMNode(this); // no exit animation skip right to EXITED
+    var maybeNode = this.props.nodeRef ? undefined : (external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_default()().findDOMNode)(this); // no exit animation skip right to EXITED
 
     if (!exit || config.disabled) {
       this.safeSetState({
@@ -1101,7 +1121,7 @@ var Transition = /*#__PURE__*/function (_React$Component) {
 
   _proto.onTransitionEnd = function onTransitionEnd(timeout, handler) {
     this.setNextCallback(handler);
-    var node = this.props.nodeRef ? this.props.nodeRef.current : external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_default().findDOMNode(this);
+    var node = this.props.nodeRef ? this.props.nodeRef.current : (external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_default()().findDOMNode)(this);
     var doesNotHaveTimeoutOrListener = timeout == null && !this.props.addEndListener;
 
     if (!node || doesNotHaveTimeoutOrListener) {
@@ -1495,7 +1515,7 @@ function Portal(props) {
     defaultNode.current = document.createElement('div');
     containerRef.current.appendChild(defaultNode.current);
   }
-  return /*#__PURE__*/external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_default().createPortal(props.children, defaultNode.current);
+  return /*#__PURE__*/(external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_default()().createPortal)(props.children, defaultNode.current);
 }
 ;// ../react-overlay/esm/style/index.css
 // extracted by mini-css-extract-plugin
@@ -1844,6 +1864,34 @@ var react_button_esm_excluded = ["prefixCls", "disabled", "active", "loading", "
 ;// ../react-modal/esm/style/index.css
 // extracted by mini-css-extract-plugin
 /* harmony default export */ const react_modal_esm_style = ((/* unused pure expression or super */ null && ({})));
+;// ../react-modal/esm/renderRoot.js
+
+function getCreateRoot() {
+  try {
+    // React 18+ 提供 react-dom/client；React 16/17 没有这个入口。
+    // eslint-disable-next-line global-require, @typescript-eslint/no-var-requires
+    var client = (client_namespaceFn());
+    return client.createRoot;
+  } catch (error) {
+    return undefined;
+  }
+}
+function renderRoot(element, container) {
+  var createRoot = getCreateRoot();
+  if (createRoot) {
+    var root = createRoot(container);
+    (external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_default()().flushSync)(() => {
+      root.render(element);
+    });
+    return () => {
+      root.unmount();
+    };
+  }
+  (external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_default()().render)(element, container);
+  return () => {
+    (external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_default()().unmountComponentAtNode)(container);
+  };
+}
 ;// ../react-modal/esm/CallShow.js
 
 
@@ -1861,10 +1909,12 @@ function CallShow(props) {
   var dv = document.createElement('div');
   dv.id = 'uiw-modal-call-show-element';
   document.body.appendChild(dv);
-  external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_default().render(/*#__PURE__*/(0,react_jsx_runtime_production_min_namespaceFn().jsx)(react_modal_esm, esm_extends_extends({}, other, {
+  var unmount = () => {};
+  unmount = renderRoot(/*#__PURE__*/(0,react_jsx_runtime_production_min_namespaceFn().jsx)(react_modal_esm, esm_extends_extends({}, other, {
     title: title,
     isOpen: true,
     onClosed: () => {
+      unmount();
       dv.remove();
     },
     children: children
@@ -4151,6 +4201,15 @@ var react_date_picker_esm_excluded = ["prefixCls", "className", "weekday", "week
 
 
 var MONTH_LABEL = ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'];
+/** Sets the month or year of a copy. A day that the month does not have becomes its last one. */
+function changeDate(date, type, value) {
+  var result = new Date(date);
+  result[type](value);
+  if (result.getDate() !== date.getDate()) {
+    result.setDate(0);
+  }
+  return result;
+}
 function DatePicker(props) {
   var _props$prefixCls = props.prefixCls,
     prefixCls = _props$prefixCls === void 0 ? 'w-datepicker' : _props$prefixCls,
@@ -4196,15 +4255,14 @@ function DatePicker(props) {
       }
       setType(curType);
     } else {
-      var currentDate = new Date(selectPanelDate);
-      var month = currentDate.getMonth();
+      var month = selectPanelDate.getMonth();
       if (curType === 'prev') {
         month -= 1;
       }
       if (curType === 'next') {
         month += 1;
       }
-      currentDate.setMonth(month);
+      var currentDate = changeDate(selectPanelDate, 'setMonth', month);
       if (curType === 'prev' || curType === 'next') {
         onPanelChange && onPanelChange(new Date(currentDate), curType);
       }
@@ -4219,10 +4277,10 @@ function DatePicker(props) {
     onChange && onChange(new Date(selectPanelDate));
   }
   function onSelectedDate(type, month, paging) {
-    (selectPanelDate || new Date())[type](month);
-    setSelectPanelDate(new Date(selectPanelDate));
+    var currentDate = changeDate(selectPanelDate, type, month);
+    setSelectPanelDate(currentDate);
     setType('day');
-    onChange && onChange(new Date(selectPanelDate));
+    onChange && onChange(new Date(currentDate));
   }
   return /*#__PURE__*/(0,react_jsx_runtime_production_min_namespaceFn().jsxs)("div", react_date_picker_node_modules_babel_runtime_helpers_esm_extends_extends({
     className: [prefixCls, className].filter(Boolean).join(' ').trim()
@@ -5595,7 +5653,6 @@ var RadioButton = /*#__PURE__*/(external_root_React_commonjs2_react_commonjs_rea
       setChecked(!!props.checked);
     }
   }, [props.checked]);
-  console.log('props.checked', props.checked);
   function handleChange(e) {
     e.persist();
     if (!checked) {
@@ -8352,6 +8409,34 @@ Container.defaultProps = {
   prefixCls: 'w-notify',
   placement: 'topRight'
 };
+;// ../react-notify/esm/renderRoot.js
+
+function renderRoot_getCreateRoot() {
+  try {
+    // React 18+ 提供 react-dom/client；React 16/17 没有这个入口。
+    // eslint-disable-next-line global-require, @typescript-eslint/no-var-requires
+    var client = (client_namespaceFn());
+    return client.createRoot;
+  } catch (error) {
+    return undefined;
+  }
+}
+function renderRoot_renderRoot(element, container) {
+  var createRoot = renderRoot_getCreateRoot();
+  if (createRoot) {
+    var root = createRoot(container);
+    (external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_default()().flushSync)(() => {
+      root.render(element);
+    });
+    return () => {
+      root.unmount();
+    };
+  }
+  (external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_default()().render)(element, container);
+  return () => {
+    (external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_default()().unmountComponentAtNode)(container);
+  };
+}
 ;// ../react-notify/esm/style/index.css
 // extracted by mini-css-extract-plugin
 /* harmony default export */ const react_notify_esm_style = ((/* unused pure expression or super */ null && ({})));
@@ -8365,6 +8450,7 @@ Container.defaultProps = {
 
 var esm_notifys = {};
 var notifysDom = {};
+var notifysUnmount = {};
 function NotificationCreate(props, type) {
   if (type === void 0) {
     type = 'open';
@@ -8406,7 +8492,13 @@ function NotificationCreate(props, type) {
     document.body.appendChild(div);
     div.className = ['w-notify-warpper', props.placement].filter(Boolean).join(' ').trim();
     notifysDom[props.placement] = div;
-    esm_notifys[props.placement] = external_root_ReactDOM_commonjs2_react_dom_commonjs_react_dom_amd_react_dom_default().render(/*#__PURE__*/(0,react_jsx_runtime_production_min_namespaceFn().jsx)(Container, {}), div);
+    var container = null;
+    notifysUnmount[props.placement] = renderRoot_renderRoot(/*#__PURE__*/(0,react_jsx_runtime_production_min_namespaceFn().jsx)(Container, {
+      ref: node => {
+        container = node;
+      }
+    }), div);
+    esm_notifys[props.placement] = container;
   }
   if (props.duration !== null) {
     props.duration = (props.duration || 4.5) * 1000;
@@ -8420,9 +8512,22 @@ function NotificationCreate(props, type) {
         nprops.onClose && nprops.onClose();
         var keys = Object.keys(notifysChild[props.placement]);
         if (keys.length === 0 && esm_notifys[props.placement]) {
-          delete esm_notifys[props.placement];
-          if (notifysDom[props.placement]) {
-            document.body.removeChild(notifysDom[props.placement]);
+          var placement = props.placement;
+          var wrapper = notifysDom[placement];
+          var unmount = notifysUnmount[placement];
+          delete esm_notifys[placement];
+          delete notifysUnmount[placement];
+          delete notifysDom[placement];
+          var cleanup = () => {
+            unmount && unmount();
+            if (wrapper && wrapper.parentNode) {
+              wrapper.parentNode.removeChild(wrapper);
+            }
+          };
+          if (typeof queueMicrotask === 'function') {
+            queueMicrotask(cleanup);
+          } else {
+            setTimeout(cleanup, 0);
           }
         }
       }
