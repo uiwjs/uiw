@@ -143,6 +143,7 @@ function Cascader(props: CascaderProps) {
     }
     const value = e.target.value;
     onSearch && handelSearch(value);
+    typeof onSearch === 'function' && onSearch(value);
   };
 
   const widths = (style?.width as number) * 0.7 || undefined;
