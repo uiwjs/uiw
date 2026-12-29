@@ -10789,8 +10789,7 @@ function TableTr(props) {
             };
             if (render[keyName.key]) {
               var child = render[keyName.key](trData[keyName.key], keyName.key, trData, rowNum, colNum);
-              // Everything but an object with the props of the cell is its content
-              if (!child || typeof child !== 'object' || /*#__PURE__*/(external_root_React_commonjs2_react_commonjs_react_amd_react_default()().isValidElement)(child) || Array.isArray(child)) {
+              if (/*#__PURE__*/(external_root_React_commonjs2_react_commonjs_react_amd_react_default()().isValidElement)(child)) {
                 objs.children = child;
               } else {
                 if (child.props) {
@@ -10799,7 +10798,7 @@ function TableTr(props) {
                   });
                   if (child.props.rowSpan === 0 || child.props.colSpan === 0) return null;
                 }
-                if (child.children !== undefined) {
+                if (child.children) {
                   objs.children = child.children;
                 }
               }
