@@ -12417,8 +12417,7 @@ function SearchTree(props) {
     options = _props$options === void 0 ? [] : _props$options,
     _props$value = props.value,
     value = _props$value === void 0 ? [] : _props$value,
-    _props$emptyOption = props.emptyOption,
-    emptyOption = _props$emptyOption === void 0 ? !options.length : _props$emptyOption,
+    emptyOption = props.emptyOption,
     treeProps = props.treeProps,
     other = react_search_tree_node_modules_babel_runtime_helpers_esm_objectWithoutPropertiesLoose_objectWithoutPropertiesLoose(props, react_search_tree_esm_excluded);
   var _useState4 = (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useState)(Array.isArray(value) ? value : [value]),
@@ -12427,17 +12426,18 @@ function SearchTree(props) {
   var _useState5 = (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useState)(options),
     selectedOptions = _useState5[0],
     selectedOptionSet = _useState5[1];
-  var _useState6 = (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useState)(emptyOption),
-    isEmpty = _useState6[0],
-    isEmptySet = _useState6[1];
+  var searchText = (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useRef)('');
+  var isEmpty = selectedOptions.every(opt => opt.hideNode);
   (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => {
     selectedValuesSet(Array.isArray(value) ? value : []);
   }, [JSON.stringify(value)]);
+  (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => selectedSearch(searchText.current), [props.options]);
   var selectedChange = (resultValue, cur, isChecked) => {
     selectedValuesSet(resultValue);
     onChange == null || onChange(cur, resultValue, isChecked);
   };
   var selectedSearch = searchValue => {
+    searchText.current = searchValue;
     var _hiddenNodeForSeach = function hiddenNodeForSeach(childrens, parentIsHide) {
       if (parentIsHide === void 0) {
         parentIsHide = true;
@@ -12456,12 +12456,9 @@ function SearchTree(props) {
     };
     _hiddenNodeForSeach(options);
     selectedOptionSet([...options]);
-    var isEmpt = true;
-    options.forEach(opt => isEmpt = isEmpt && !!opt.hideNode);
-    isEmptySet(typeof emptyOption === 'boolean' && isEmpt ? isEmpt : emptyOption);
   };
   return /*#__PURE__*/(0,react_jsx_runtime_production_min_namespaceFn().jsx)(esm_SearchTagInput, react_search_tree_node_modules_babel_runtime_helpers_esm_extends_extends({}, other, {
-    emptyOption: isEmpty,
+    emptyOption: isEmpty && (emptyOption || true),
     selectCloseDrop: !multiple,
     onSearch: selectedSearch,
     onChange: selectedChange,
