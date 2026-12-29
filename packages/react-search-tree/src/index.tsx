@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import SearchTagInput, { DropContent, SearchTagInputOption } from './SearchTagInput';
 import Tree, { TreeData, TreeProps } from '@uiw/react-tree';
 import TreeChecked, { TreeCheckedProps } from '@uiw/react-tree-checked';
@@ -102,23 +102,17 @@ export interface SearchTreeProps<V> {
 }
 
 function SearchTree<V extends SearchTagInputOption>(props: SearchTreeProps<V>) {
-  const {
-    onChange,
-    onSearch,
-    multiple = true,
-    options = [],
-    value = [],
-    emptyOption = !options.length,
-    treeProps,
-    ...other
-  } = props;
+  const { onChange, onSearch, multiple = true, options = [], value = [], emptyOption, treeProps, ...other } = props;
   const [selectedValues, selectedValuesSet] = useState<Array<V>>(Array.isArray(value) ? value : [value]);
   const [selectedOptions, selectedOptionSet] = useState<Array<TreeData>>(options);
-  const [isEmpty, isEmptySet] = useState(emptyOption);
+  const searchText = useRef('');
+  const isEmpty = selectedOptions.every((opt) => opt.hideNode);
 
   useEffect(() => {
     selectedValuesSet(Array.isArray(value) ? value : []);
   }, [JSON.stringify(value)]);
+
+  useEffect(() => selectedSearch(searchText.current), [props.options]);
 
   const selectedChange = (resultValue: Array<V>, cur: V, isChecked: boolean) => {
     selectedValuesSet(resultValue);
@@ -126,6 +120,7 @@ function SearchTree<V extends SearchTagInputOption>(props: SearchTreeProps<V>) {
   };
 
   const selectedSearch = (searchValue: string) => {
+    searchText.current = searchValue;
     const hiddenNodeForSeach = (childrens: TreeData[], parentIsHide: boolean = true) => {
       childrens.forEach((child: TreeData) => {
         const isHide = !(child.label as string).includes(searchValue.trim()) && parentIsHide;
@@ -140,16 +135,12 @@ function SearchTree<V extends SearchTagInputOption>(props: SearchTreeProps<V>) {
     };
     hiddenNodeForSeach(options);
     selectedOptionSet([...options]);
-
-    let isEmpt = true;
-    options.forEach((opt) => (isEmpt = isEmpt && !!opt.hideNode));
-    isEmptySet(typeof emptyOption === 'boolean' && isEmpt ? isEmpt : emptyOption);
   };
 
   return (
     <SearchTagInput
       {...other}
-      emptyOption={isEmpty}
+      emptyOption={isEmpty && (emptyOption || true)}
       selectCloseDrop={!multiple}
       onSearch={selectedSearch}
       onChange={selectedChange}
