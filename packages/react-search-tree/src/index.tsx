@@ -137,12 +137,22 @@ function SearchTree<V extends SearchTagInputOption>(props: SearchTreeProps<V>) {
     selectedOptionSet([...options]);
   };
 
+  // The input also reports an unchanged text, for example when the dropdown closes
+  const lastSearch = React.useRef('');
+  const handleSearch = (searchValue: string) => {
+    selectedSearch(searchValue);
+    if (searchValue !== lastSearch.current) {
+      lastSearch.current = searchValue;
+      onSearch?.(searchValue);
+    }
+  };
+
   return (
     <SearchTagInput
       {...other}
       emptyOption={isEmpty && (emptyOption || true)}
       selectCloseDrop={!multiple}
-      onSearch={selectedSearch}
+      onSearch={handleSearch}
       onChange={selectedChange}
       values={selectedValues}
       options={selectedOptions}
