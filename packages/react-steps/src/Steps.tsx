@@ -29,7 +29,7 @@ function InternalSteps<T>(props: StepsProps<T>) {
   const [lastStepOffsetWidth, setLastStepOffsetWidth] = useState(0);
   const filteredChildren = React.Children.toArray(children).filter((c) => !!c);
   const lastIndex = filteredChildren.length - 1; // 最后一个节点的索引数字
-  const classString = [prefixCls, `${prefixCls}-${direction}`, !!progressDot ? `${prefixCls}-dot` : null]
+  const classString = [prefixCls, className, `${prefixCls}-${direction}`, !!progressDot ? `${prefixCls}-dot` : null]
     .filter(Boolean)
     .join(' ')
     .trim();
