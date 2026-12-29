@@ -25,7 +25,8 @@ export interface NotificationProps {
   [key: string]: () => void;
 }
 
-function NotificationCreate(props: NotificationCreateProps, type: NotificationCreateProps['type'] = 'open') {
+function NotificationCreate(options: NotificationCreateProps, type: NotificationCreateProps['type'] = 'open') {
+  const props = { ...options };
   if (!props.placement) {
     props.placement = 'topRight';
   }
