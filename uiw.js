@@ -9422,11 +9422,6 @@ function SearchSelect(props) {
   var valueRef = (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useRef)();
   valueRef.current = (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useMemo)(() => selectedValue, [selectedValue]);
   (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => {
-    if (!valueVerify(value) && valueVerify(defaultValue)) {
-      selectedValueChange(defaultValue);
-    }
-  }, []);
-  (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => {
     if (disabled) {
       setInnerIsOpen(false);
     }
@@ -9439,6 +9434,13 @@ function SearchSelect(props) {
       setSelectedLabel('');
     }
   }, [JSON.stringify(value)]);
+
+  // After the effect of the value, which clears the selection when there is none
+  (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => {
+    if (!valueVerify(value) && valueVerify(defaultValue)) {
+      selectedValueChange(defaultValue);
+    }
+  }, []);
   var getSelectOption = (option, value) => {
     var findResult = option.find(item => item.value === value);
     return findResult;
