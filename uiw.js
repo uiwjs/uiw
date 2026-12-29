@@ -8808,6 +8808,12 @@ function InternalPinCode(props, ref) {
     }
   }
   (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => {
+    if (props.value) {
+      setValues(props.value);
+    }
+    // Compared by content, an array that is written in the JSX is a new one in each render
+  }, [JSON.stringify(props.value)]);
+  (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => {
     if (values !== value) {
       onChange(values);
     }
