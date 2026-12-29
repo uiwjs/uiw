@@ -51,6 +51,16 @@ export interface DatePickerState {
   type?: 'day' | 'time' | DatePickerCaptionType;
 }
 
+/** Sets the month or year of a copy. A day that the month does not have becomes its last one. */
+function changeDate(date: Date, type: 'setMonth' | 'setFullYear', value: number) {
+  const result = new Date(date);
+  result[type](value);
+  if (result.getDate() !== date.getDate()) {
+    result.setDate(0);
+  }
+  return result;
+}
+
 export default function DatePicker(props: DatePickerProps) {
   const {
     prefixCls = 'w-datepicker',
@@ -94,15 +104,14 @@ export default function DatePicker(props: DatePickerProps) {
       }
       setType(curType);
     } else {
-      let currentDate = new Date(selectPanelDate);
-      let month = currentDate.getMonth();
+      let month = selectPanelDate.getMonth();
       if (curType === 'prev') {
         month -= 1;
       }
       if (curType === 'next') {
         month += 1;
       }
-      currentDate.setMonth(month);
+      const currentDate = changeDate(selectPanelDate, 'setMonth', month);
       if (curType === 'prev' || curType === 'next') {
         onPanelChange && onPanelChange(new Date(currentDate), curType);
       }
@@ -120,10 +129,10 @@ export default function DatePicker(props: DatePickerProps) {
   }
 
   function onSelectedDate(type: 'setMonth' | 'setFullYear', month: number, paging?: boolean) {
-    (selectPanelDate || new Date())[type](month);
-    setSelectPanelDate(new Date(selectPanelDate));
+    const currentDate = changeDate(selectPanelDate, type, month);
+    setSelectPanelDate(currentDate);
     setType('day');
-    onChange && onChange(new Date(selectPanelDate));
+    onChange && onChange(new Date(currentDate));
   }
   return (
     <div className={[prefixCls, className].filter(Boolean).join(' ').trim()} {...other}>
