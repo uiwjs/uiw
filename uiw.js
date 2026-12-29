@@ -10789,7 +10789,8 @@ function TableTr(props) {
             };
             if (render[keyName.key]) {
               var child = render[keyName.key](trData[keyName.key], keyName.key, trData, rowNum, colNum);
-              if (/*#__PURE__*/(external_root_React_commonjs2_react_commonjs_react_amd_react_default()().isValidElement)(child)) {
+              // Everything but an object with the props of the cell is its content
+              if (!child || typeof child !== 'object' || /*#__PURE__*/(external_root_React_commonjs2_react_commonjs_react_amd_react_default()().isValidElement)(child) || Array.isArray(child)) {
                 objs.children = child;
               } else {
                 if (child.props) {
@@ -10798,7 +10799,7 @@ function TableTr(props) {
                   });
                   if (child.props.rowSpan === 0 || child.props.colSpan === 0) return null;
                 }
-                if (child.children) {
+                if (child.children !== undefined) {
                   objs.children = child.children;
                 }
               }
@@ -11724,7 +11725,7 @@ var _getParentKeys = function getParentKeys(childs, result) {
   if (result === void 0) {
     result = [];
   }
-  if (childs.key) {
+  if (childs.key || childs.key === 0) {
     result.push(childs.key);
   }
   if (childs.parent) {
@@ -11742,7 +11743,7 @@ var _getParentSelectKeys = function getParentSelectKeys(childs, selectedKeys, re
   if (result === void 0) {
     result = [];
   }
-  if (childs.key && childs.children && isContained(selectedKeys, _getChildKeys(childs.children, undefined, 1))) {
+  if ((childs.key || childs.key === 0) && childs.children && isContained(selectedKeys, _getChildKeys(childs.children, undefined, 1))) {
     result.push(childs.key);
     if (childs.parent && !childs.parent.parent) {
       if (isContained(selectedKeys, _getChildKeys(childs.children))) {
@@ -11821,10 +11822,9 @@ function Tree(props) {
     // const { onExpand } = this.props;
     // const { openKeys } = this.state;
     var currentKeys = [...curOpenKeys];
-    var key = currentKeys.find(v => v === item.key);
     var cls = evn.currentTarget.className.replace(/(\s)open/g, '');
     var expanded = false;
-    if (!key && item.key) {
+    if (!currentKeys.includes(item.key) && (item.key || item.key === 0)) {
       currentKeys.push(item.key);
       evn.currentTarget.className = [cls, 'open'].filter(Boolean).join(' ').trim();
       expanded = true;
@@ -11847,7 +11847,7 @@ function Tree(props) {
       selKeys = selKeys.filter(v => v !== item.key);
     }
     if (checkStrictly) {
-      if (!findKey) {
+      if (selected) {
         selKeys = selKeys.concat(_getChildKeys(item.children).filter(val => selKeys.indexOf(val) === -1));
         selKeys = selKeys.concat(_getParentSelectKeys(item, selKeys));
         selKeys = Array.from(new Set(selKeys)); // Remove duplicates.
@@ -11857,7 +11857,7 @@ function Tree(props) {
       }
     }
     if (!multiple) {
-      selKeys = !findKey ? [item.key] : [];
+      selKeys = selected ? [item.key] : [];
     }
     setCurSelectedKeys(selKeys);
     onSelected && onSelected(selKeys, item.key, selected, item, evn);
