@@ -82,10 +82,10 @@ function SearchTagInput<V extends SearchTagInputOption>(props: SearchTagInputPro
   };
 
   const removeSelectItem = (index: number) => {
-    const selectedOption = optionRef.current as Array<V>;
+    const selectedOption = [...(optionRef.current as Array<V>)];
     const curreentItem = selectedOption[index];
     selectedOption.splice(index, 1);
-    handleSelectChange([...selectedOption], curreentItem, false);
+    handleSelectChange(selectedOption, curreentItem, false);
   };
 
   function handleInputChange(value: string) {
