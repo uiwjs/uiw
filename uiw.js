@@ -3730,7 +3730,7 @@ function TimePickerPanel(props) {
     hideDisabled = props.hideDisabled,
     onSelected = props.onSelected,
     other = react_time_picker_node_modules_babel_runtime_helpers_esm_objectWithoutPropertiesLoose_objectWithoutPropertiesLoose(props, Panel_excluded);
-  var disableds = (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useRef)([]);
+  var disableds = [];
   function getMaybeNumber() {
     if (date && type) {
       return new Date(date)["get" + type]();
@@ -3741,7 +3741,7 @@ function TimePickerPanel(props) {
     if (!date) return;
     var currentDate = new Date(date);
     currentDate["set" + type](num);
-    onSelected && onSelected(type, num, disableds.current, currentDate);
+    onSelected && onSelected(type, num, disableds, currentDate);
   }
   function getDisabledItem(num) {
     var disabled = props["disabled" + type];
@@ -3758,16 +3758,14 @@ function TimePickerPanel(props) {
       }
     }
   }
-  var data = (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useMemo)(() => {
-    return [...Array(count)].map((_, idx) => {
-      var disabled = getDisabledItem(idx);
-      if (disabled) disableds.current.push(idx);
-      return {
-        count: idx,
-        disabled: getDisabledItem(idx)
-      };
-    }).filter(item => hideDisabled && item.disabled ? false : true);
-  }, [hideDisabled]);
+  var data = [...Array(count)].map((_, idx) => {
+    var disabled = getDisabledItem(idx);
+    if (disabled) disableds.push(idx);
+    return {
+      count: idx,
+      disabled
+    };
+  }).filter(item => hideDisabled && item.disabled ? false : true);
   return /*#__PURE__*/(0,react_jsx_runtime_production_min_namespaceFn().jsx)("div", react_time_picker_node_modules_babel_runtime_helpers_esm_extends_extends({
     className: prefixCls + "-spinner"
   }, other, {
@@ -8186,6 +8184,15 @@ var react_month_picker_esm_excluded = ["prefixCls", "format", "onChange", "class
 
 
 
+/** Sets the month or year of a copy. A day that the month does not have becomes its last one. */
+function esm_changeDate(date, type, value) {
+  var result = new Date(date);
+  result[type](value);
+  if (result.getDate() !== date.getDate()) {
+    result.setDate(0);
+  }
+  return result;
+}
 var react_month_picker_esm_MONTH_LABEL = ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'];
 function MonthPicker(props) {
   var _popoverProps$isOpen;
@@ -8237,7 +8244,7 @@ function MonthPicker(props) {
   }
   function handleSelectedDate(type, num, paging) {
     if (disabled) return;
-    var curPanelDate = new Date(new Date(panelDate)[type](num));
+    var curPanelDate = esm_changeDate(panelDate, type, num);
     if (!paging) {
       setType('month');
     }
@@ -8268,7 +8275,7 @@ function MonthPicker(props) {
             setType(captionType);
           } else {
             var year = new Date(panelDate).getFullYear();
-            var curPanelDate = new Date(new Date(panelDate).setFullYear(captionType === 'next' ? year + 1 : year - 1));
+            var curPanelDate = esm_changeDate(panelDate, 'setFullYear', captionType === 'next' ? year + 1 : year - 1);
             setPanelDate(curPanelDate);
           }
         }
