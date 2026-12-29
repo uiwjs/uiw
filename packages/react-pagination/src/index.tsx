@@ -84,7 +84,7 @@ export default function Pagination(props: PaginationProps) {
     if (current + 2 < count && count > 5) {
       data.push({ label: count });
     }
-    data.push({ type: 'next', disabled: current === count });
+    data.push({ type: 'next', disabled: current >= count });
     return data;
     // return [
     //   { type: 'prev', disabled: true },
