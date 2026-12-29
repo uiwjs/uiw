@@ -87,12 +87,6 @@ export default function SearchSelect(props: SearchSelectProps) {
   valueRef.current = useMemo(() => selectedValue, [selectedValue]);
 
   useEffect(() => {
-    if (!valueVerify(value) && valueVerify(defaultValue)) {
-      selectedValueChange(defaultValue!);
-    }
-  }, []);
-
-  useEffect(() => {
     if (disabled) {
       setInnerIsOpen(false);
     }
@@ -106,6 +100,13 @@ export default function SearchSelect(props: SearchSelectProps) {
       setSelectedLabel('');
     }
   }, [JSON.stringify(value)]);
+
+  // After the effect of the value, which clears the selection when there is none
+  useEffect(() => {
+    if (!valueVerify(value) && valueVerify(defaultValue)) {
+      selectedValueChange(defaultValue!);
+    }
+  }, []);
 
   const getSelectOption = (option: Array<SearchSelectOptionData>, value: ValueType) => {
     const findResult = option.find((item) => item.value === value);
