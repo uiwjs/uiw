@@ -8628,7 +8628,7 @@ function Pagination(props) {
     }
     data.push({
       type: 'next',
-      disabled: current === count
+      disabled: current >= count
     });
     return data;
     // return [
