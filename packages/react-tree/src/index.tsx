@@ -95,7 +95,7 @@ export const getChildKeys = (
 };
 
 const getParentKeys = (childs: TreeData = {}, result: TreeData['key'][] = []) => {
-  if (childs.key) {
+  if (childs.key || childs.key === 0) {
     result.push(childs.key);
   }
   if (childs.parent) {
@@ -109,7 +109,11 @@ const getParentSelectKeys = (
   selectedKeys: TreeData['key'][] = [],
   result: TreeData['key'][] = [],
 ) => {
-  if (childs.key && childs.children && isContained(selectedKeys, getChildKeys(childs.children, undefined, 1))) {
+  if (
+    (childs.key || childs.key === 0) &&
+    childs.children &&
+    isContained(selectedKeys, getChildKeys(childs.children, undefined, 1))
+  ) {
     result.push(childs.key);
     if (childs.parent && !childs.parent.parent) {
       if (isContained(selectedKeys, getChildKeys(childs.children))) {
@@ -180,10 +184,9 @@ export default function Tree(props: TreeProps) {
     // const { onExpand } = this.props;
     // const { openKeys } = this.state;
     let currentKeys = [...(curOpenKeys as TreeData['key'][])];
-    const key = currentKeys.find((v) => v === item.key);
     const cls = evn.currentTarget.className.replace(/(\s)open/g, '');
     let expanded = false;
-    if (!key && item.key) {
+    if (!currentKeys.includes(item.key) && (item.key || item.key === 0)) {
       currentKeys.push(item.key);
       evn.currentTarget.className = [cls, 'open'].filter(Boolean).join(' ').trim();
       expanded = true;
@@ -206,7 +209,7 @@ export default function Tree(props: TreeProps) {
       selKeys = selKeys.filter((v) => v !== item.key);
     }
     if (checkStrictly) {
-      if (!findKey) {
+      if (selected) {
         selKeys = selKeys.concat(getChildKeys(item.children).filter((val) => selKeys.indexOf(val) === -1));
         selKeys = selKeys.concat(getParentSelectKeys(item, selKeys));
         selKeys = Array.from(new Set(selKeys)); // Remove duplicates.
@@ -216,7 +219,7 @@ export default function Tree(props: TreeProps) {
       }
     }
     if (!multiple) {
-      selKeys = !findKey ? [item.key] : [];
+      selKeys = selected ? [item.key] : [];
     }
     setCurSelectedKeys(selKeys);
     onSelected && onSelected(selKeys, item.key, selected, item, evn);
