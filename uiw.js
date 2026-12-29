@@ -3243,15 +3243,15 @@ var normalizeDelay = delay => delay && typeof delay === 'object' ? delay : {
     var _props$children;
     clearTimeouts();
     hoverStateRef.current = 'show';
+    if ((_props$children = props.children) != null && _props$children.props.disabled) return;
     var delay = normalizeDelay(props.delay);
-    if (!delay.show && !((_props$children = props.children) != null && _props$children.props.disabled)) {
+    if (!delay.show) {
       _show();
       return;
     }
     var handle = window.setTimeout(() => {
       if (hoverStateRef.current === 'show') _show();
     }, delay.show);
-    clearTimeout(handle);
     timeoutRef.current.push(handle);
   }
   function handleHide(isOutside) {
