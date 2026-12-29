@@ -63,6 +63,12 @@ function InternalPinCode(props: PinCodeProps = {}, ref: React.ForwardedRef<HTMLD
     }
   }
   useEffect(() => {
+    if (props.value) {
+      setValues(props.value);
+    }
+    // Compared by content, an array that is written in the JSX is a new one in each render
+  }, [JSON.stringify(props.value)]);
+  useEffect(() => {
     if (values !== value) {
       onChange(values);
     }
