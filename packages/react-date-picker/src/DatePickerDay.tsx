@@ -111,11 +111,10 @@ export function DayRect(props: DayRectProps) {
   }
   const divProps: React.HTMLAttributes<HTMLDivElement> = {
     onClick: () => {
-      const cellMonth = cellDate.getMonth();
       onSelectDay &&
         onSelectDay!(cellDate, {
           year: cellDate.getFullYear(),
-          month: cellMonth === 0 ? 12 : cellMonth + 1,
+          month: cellDate.getMonth() + 1,
           day: cellDate.getDate(),
         });
     },
