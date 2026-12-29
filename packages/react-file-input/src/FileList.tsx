@@ -6,7 +6,7 @@ import { FileInputUploadProps } from './types';
 import { openFileDialog, getListFiles } from './utils';
 
 export const FileList = (props: FileInputUploadProps) => {
-  const { uploadType, value = [], multiple = false, maxNumber = 3, onChange } = props;
+  const { uploadType, value, multiple = false, maxNumber = 3, onChange } = props;
   const inputRef = useRef<HTMLInputElement>(null);
   const inValue: FileInputValue[] = value || [];
   const [fileList, setFileList] = useState<FileInputValue[]>([]);
