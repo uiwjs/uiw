@@ -92,14 +92,15 @@ export default function TableTr<T extends { [key: string]: any }>(props: TableTr
                 };
                 if (render[keyName.key!]) {
                   const child = render[keyName.key!](trData[keyName.key!], keyName.key, trData, rowNum, colNum);
-                  if (React.isValidElement(child)) {
+                  // Everything but an object with the props of the cell is its content
+                  if (!child || typeof child !== 'object' || React.isValidElement(child) || Array.isArray(child)) {
                     objs.children = child;
                   } else {
                     if (child.props) {
                       objs = { ...child.props, children: objs.children };
                       if (child.props.rowSpan === 0 || child.props.colSpan === 0) return null;
                     }
-                    if (child.children) {
+                    if (child.children !== undefined) {
                       objs.children = child.children;
                     }
                   }
