@@ -8470,10 +8470,11 @@ function renderRoot_renderRoot(element, container) {
 var esm_notifys = {};
 var notifysDom = {};
 var notifysUnmount = {};
-function NotificationCreate(props, type) {
+function NotificationCreate(options, type) {
   if (type === void 0) {
     type = 'open';
   }
+  var props = react_notify_node_modules_babel_runtime_helpers_esm_extends_extends({}, options);
   if (!props.placement) {
     props.placement = 'topRight';
   }
