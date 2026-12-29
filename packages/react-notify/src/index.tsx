@@ -1,8 +1,8 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
 import { AlertProps } from '@uiw/react-alert';
 import { randomid } from '@uiw/utils';
 import Container, { Placement, ContainerNotifys } from './Container';
+import renderRoot from './renderRoot';
 import './style/index.less';
 
 export interface NotificationCreateProps extends Omit<AlertProps, 'type'> {
@@ -16,9 +16,11 @@ export interface NotificationCreateProps extends Omit<AlertProps, 'type'> {
 
 export type Notifys = { [key: string]: any };
 export type NotifysDom = { [key: string]: HTMLDivElement };
+export type NotifysUnmount = { [key: string]: () => void };
 
 const notifys: Notifys = {};
 const notifysDom: NotifysDom = {};
+const notifysUnmount: NotifysUnmount = {};
 
 export interface NotificationProps {
   (props: NotificationCreateProps, type: NotificationCreateProps['type']): void;
@@ -64,7 +66,16 @@ function NotificationCreate(props: NotificationCreateProps, type: NotificationCr
     document.body.appendChild(div);
     div.className = ['w-notify-warpper', props.placement].filter(Boolean).join(' ').trim();
     notifysDom[props.placement] = div;
-    notifys[props.placement] = ReactDOM.render(<Container />, div);
+    let container: Container | null = null;
+    notifysUnmount[props.placement] = renderRoot(
+      <Container
+        ref={(node) => {
+          container = node;
+        }}
+      />,
+      div,
+    );
+    notifys[props.placement] = container;
   }
 
   if (props.duration !== null) {
@@ -81,9 +92,22 @@ function NotificationCreate(props: NotificationCreateProps, type: NotificationCr
         nprops.onClose && nprops.onClose();
         const keys = Object.keys(notifysChild[props.placement as Placement]);
         if (keys.length === 0 && notifys[props.placement as Placement]) {
-          delete notifys[props.placement as Placement];
-          if (notifysDom[props.placement as Placement]) {
-            document.body.removeChild(notifysDom[props.placement as Placement]);
+          const placement = props.placement as Placement;
+          const wrapper = notifysDom[placement];
+          const unmount = notifysUnmount[placement];
+          delete notifys[placement];
+          delete notifysUnmount[placement];
+          delete notifysDom[placement];
+          const cleanup = () => {
+            unmount && unmount();
+            if (wrapper && wrapper.parentNode) {
+              wrapper.parentNode.removeChild(wrapper);
+            }
+          };
+          if (typeof queueMicrotask === 'function') {
+            queueMicrotask(cleanup);
+          } else {
+            setTimeout(cleanup, 0);
           }
         }
       },

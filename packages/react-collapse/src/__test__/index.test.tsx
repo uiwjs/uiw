@@ -1,35 +1,99 @@
 import React from 'react';
-import TestRenderer from 'react-test-renderer';
+import { createRoot, Root } from 'react-dom/client';
+import { act } from 'react-dom/test-utils';
 import Collapse from '../Collapse';
 
 describe('<Collapse />', () => {
+  let container: HTMLDivElement;
+  let root: Root;
+
+  beforeEach(() => {
+    container = document.createElement('div');
+    document.body.appendChild(container);
+    root = createRoot(container);
+  });
+
+  afterEach(() => {
+    act(() => {
+      root.unmount();
+    });
+    container.remove();
+  });
+
   it('Should output a Collapse', () => {
-    const component = TestRenderer.create(
-      <Collapse
-        activeKey={['1']}
-        onChange={(keys: string[]) => {
-          console.log('activeKey:', keys);
-        }}
-      >
-        <Collapse.Panel header="大话西游" key="1">
-          <div>一万年</div>
-        </Collapse.Panel>
-        <Collapse.Panel header="西游·降魔篇" key="2">
-          <div>曾经牵挂，才能了无牵挂。</div>
-        </Collapse.Panel>
-        <Collapse.Panel header="国产零零漆" key="3" disabled>
-          <div>古有关云长全神贯注下象棋刮骨疗毒，今有我零零漆聚精会神看A片挖骨取弹头。</div>
-        </Collapse.Panel>
-      </Collapse>,
-    );
-    let tree = component.toJSON();
-    if (tree && !Array.isArray(tree)) {
-      expect(tree.type).toBe('div');
-      expect(tree.props.className).toBe('w-collapse');
-    }
-    expect(component.root.props.activeKey).toEqual(['1']);
-    expect(component.root.props.children.length).toBe(3);
-    expect(component.root.props.children[0].props.header).toBe('大话西游');
-    expect(component.root.props.children[0].props.disabled).toBeFalsy();
+    act(() => {
+      root.render(
+        <Collapse activeKey={['1']}>
+          <Collapse.Panel header="大话西游" key="1">
+            <div>一万年</div>
+          </Collapse.Panel>
+          <Collapse.Panel header="西游·降魔篇" key="2">
+            <div>曾经牵挂，才能了无牵挂。</div>
+          </Collapse.Panel>
+          <Collapse.Panel header="国产零零漆" key="3" disabled>
+            <div>古有关云长全神贯注下象棋刮骨疗毒，今有我零零漆聚精会神看A片挖骨取弹头。</div>
+          </Collapse.Panel>
+        </Collapse>,
+      );
+    });
+    const collapse = container.firstElementChild as HTMLElement;
+    expect(collapse.tagName).toBe('DIV');
+    expect(collapse.className).toBe('w-collapse');
+    expect(container.querySelectorAll('.w-collapse-item')).toHaveLength(3);
+    expect(container.querySelector('.w-collapse-title')?.textContent).toBe('大话西游');
+    expect(container.querySelector('.w-collapse-item')?.className).toContain('w-collapse-active');
+    expect(container.querySelectorAll('.w-collapse-disabled')).toHaveLength(1);
+  });
+
+  it('Should toggle panels and support accordion mode', () => {
+    const onChange = jest.fn();
+    act(() => {
+      root.render(
+        <Collapse accordion bordered showArrow={false} onChange={onChange}>
+          <Collapse.Panel header="一" extra="更多">
+            内容一
+          </Collapse.Panel>
+          <Collapse.Panel header="二">内容二</Collapse.Panel>
+        </Collapse>,
+      );
+    });
+    expect((container.firstElementChild as HTMLElement).className).toContain('w-noborder');
+    expect(container.querySelector('.w-collapse-extra')?.textContent).toBe('更多');
+    act(() => {
+      (container.querySelectorAll('.w-collapse-header')[0] as HTMLElement).click();
+    });
+    expect(onChange).toHaveBeenCalled();
+    act(() => {
+      (container.querySelectorAll('.w-collapse-header')[1] as HTMLElement).click();
+    });
+    expect(container.querySelectorAll('.w-collapse-active')).toHaveLength(1);
+    act(() => {
+      (container.querySelectorAll('.w-collapse-header')[1] as HTMLElement).click();
+    });
+    expect(container.querySelectorAll('.w-collapse-active')).toHaveLength(0);
+  });
+
+  it('Should toggle more than one panel', () => {
+    const onChange = jest.fn();
+    act(() => {
+      root.render(
+        <Collapse onChange={onChange}>
+          <Collapse.Panel header="一">内容一</Collapse.Panel>
+          <Collapse.Panel header="二">内容二</Collapse.Panel>
+        </Collapse>,
+      );
+    });
+    act(() => {
+      (container.querySelectorAll('.w-collapse-header')[0] as HTMLElement).click();
+    });
+    act(() => {
+      (container.querySelectorAll('.w-collapse-header')[1] as HTMLElement).click();
+    });
+    expect(container.querySelectorAll('.w-collapse-active')).toHaveLength(2);
+    act(() => {
+      (container.querySelectorAll('.w-collapse-header')[0] as HTMLElement).click();
+    });
+    expect(container.querySelectorAll('.w-collapse-active')).toHaveLength(1);
+    expect(onChange).toHaveBeenCalled();
   });
 });

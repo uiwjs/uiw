@@ -51,4 +51,17 @@ describe('<Calendar />', () => {
     expect(onPaging).toHaveBeenCalledWith('next', 2, new Date(2023, 1, 28));
     expect(panelDate).toEqual(new Date(2023, 0, 31));
   });
+
+  it('Should render day labels from data', () => {
+    const component = create({
+      panelDate: new Date(2023, 0, 15),
+      data: [
+        { date: '15', label: '每天' },
+        { date: '01/15', label: '每月' },
+        { date: '2023/01/15', label: '当天' },
+      ],
+    });
+    const labels = component.root.findAll((node) => ['每天', '每月', '当天'].includes(node.children?.[0] as string));
+    expect(labels.length).toBeGreaterThan(0);
+  });
 });

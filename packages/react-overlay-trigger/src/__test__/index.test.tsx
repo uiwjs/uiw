@@ -1,16 +1,13 @@
 import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
-import OverlayTrigger, { OverlayTriggerProps } from '../';
-
-// The overlay is not needed here, and it measures DOM nodes
-jest.mock('@uiw/react-overlay', () => ({ __esModule: true, default: () => null }));
+import OverlayTrigger, { OverlayTriggerProps, OverlayTriggerRef } from '../';
 
 const create = (props: Partial<OverlayTriggerProps>, disabled = false) => {
   const onVisibleChange = jest.fn();
   let component!: TestRenderer.ReactTestRenderer;
   act(() => {
     component = TestRenderer.create(
-      <OverlayTrigger trigger="hover" overlay={<div />} onVisibleChange={onVisibleChange} {...props}>
+      <OverlayTrigger trigger="hover" overlay={<div />} onVisibleChange={onVisibleChange} usePortal={false} {...props}>
         <button disabled={disabled} />
       </OverlayTrigger>,
       { createNodeMock: () => document.createElement('button') },
@@ -19,7 +16,7 @@ const create = (props: Partial<OverlayTriggerProps>, disabled = false) => {
   onVisibleChange.mockClear();
   const evn = { currentTarget: document.createElement('button'), nativeEvent: {} };
   const call = (name: string) => act(() => component.root.findByType('button').props[name](evn));
-  return { onVisibleChange, enter: () => call('onMouseOver'), leave: () => call('onMouseOut') };
+  return { component, onVisibleChange, enter: () => call('onMouseOver'), leave: () => call('onMouseOut') };
 };
 const wait = (time: number) => act(() => void jest.advanceTimersByTime(time));
 
@@ -50,5 +47,50 @@ describe('<OverlayTrigger /> with a delay', () => {
     enter();
     wait(1000);
     expect(onVisibleChange).not.toHaveBeenCalled();
+  });
+});
+
+describe('<OverlayTrigger /> interactions', () => {
+  it('Should toggle from click and focus', () => {
+    const onVisibleChange = jest.fn();
+    let clicker!: TestRenderer.ReactTestRenderer;
+    let focuser!: TestRenderer.ReactTestRenderer;
+    act(() => {
+      clicker = TestRenderer.create(
+        <OverlayTrigger trigger="click" overlay={<div />} onVisibleChange={onVisibleChange} usePortal={false}>
+          <button />
+        </OverlayTrigger>,
+        { createNodeMock: () => document.createElement('button') },
+      );
+      focuser = TestRenderer.create(
+        <OverlayTrigger trigger="focus" overlay={<div />} onVisibleChange={onVisibleChange} usePortal={false}>
+          <button />
+        </OverlayTrigger>,
+        { createNodeMock: () => document.createElement('button') },
+      );
+    });
+    act(() => clicker.root.findByType('button').props.onClick({}));
+    act(() => clicker.root.findByType('button').props.onClick({}));
+    act(() => focuser.root.findByType('button').props.onFocus({}));
+    expect(onVisibleChange).toHaveBeenCalled();
+  });
+
+  it('Should expose show and hide from the ref', () => {
+    const ref = React.createRef<OverlayTriggerRef>();
+    let component!: TestRenderer.ReactTestRenderer;
+    act(() => {
+      component = TestRenderer.create(
+        <OverlayTrigger ref={ref} overlay={<div />} usePortal={false} isOpen>
+          <button />
+        </OverlayTrigger>,
+        { createNodeMock: () => document.createElement('button') },
+      );
+    });
+    act(() => ref.current!.hide());
+    act(() => ref.current!.show());
+    act(() => {
+      window.dispatchEvent(new Event('resize'));
+    });
+    act(() => component.unmount());
   });
 });

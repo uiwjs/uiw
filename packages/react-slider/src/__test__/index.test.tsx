@@ -1,10 +1,12 @@
 import React from 'react';
-import TestRenderer, { act } from 'react-test-renderer';
+import { createRoot } from 'react-dom/client';
+import { act } from 'react-dom/test-utils';
+import TestRenderer, { act as rendererAct } from 'react-test-renderer';
 import Slider from '../';
 
 const create = (element: React.ReactElement) => {
   let component!: TestRenderer.ReactTestRenderer;
-  act(() => {
+  rendererAct(() => {
     component = TestRenderer.create(element);
   });
   return component;
@@ -18,7 +20,72 @@ describe('<Slider />', () => {
     expect(getMark().children.join('').trim()).toBe('Max');
     expect(marks[100].label).toBe('Max');
 
-    act(() => component.update(<Slider min={0} max={100} step={50} value={50} dots marks={marks} />));
+    rendererAct(() => component.update(<Slider min={0} max={100} step={50} value={50} dots marks={marks} />));
     expect(getMark().children.join('').trim()).toBe('Max');
+  });
+
+  it('Should change the value from click and drag', () => {
+    const onChange = jest.fn();
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    act(() => {
+      root.render(
+        <Slider value={20} tooltip marks renderMarks={(v) => <span>{v}</span>} onChange={onChange} progress="#09f" />,
+      );
+    });
+    const slider = container.querySelector('.w-slider') as HTMLDivElement;
+    slider.getBoundingClientRect = () =>
+      ({ x: 0, y: 0, left: 0, top: 0, width: 200, height: 20, right: 200, bottom: 20, toJSON: () => {} }) as DOMRect;
+    Object.defineProperty(slider, 'clientWidth', { value: 200, configurable: true });
+    act(() => {
+      slider.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 100, clientY: 0 }));
+    });
+    expect(onChange).toHaveBeenCalled();
+    const handle = container.querySelector('.w-slider-handle') as HTMLDivElement;
+    act(() => {
+      handle.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, clientX: 40, clientY: 0 }));
+    });
+    act(() => {
+      window.dispatchEvent(new MouseEvent('mousemove', { clientX: 80 }));
+      window.dispatchEvent(new MouseEvent('mouseup'));
+    });
+    act(() => {
+      root.unmount();
+    });
+    container.remove();
+  });
+
+  it('Should support range, vertical and disabled states', () => {
+    const onChange = jest.fn();
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    act(() => {
+      root.render(<Slider value={[20, 70]} vertical tooltip dots onChange={onChange} />);
+    });
+    const slider = container.querySelector('.w-slider-vertical') as HTMLDivElement;
+    slider.getBoundingClientRect = () =>
+      ({ x: 0, y: 0, left: 0, top: 0, width: 20, height: 200, right: 20, bottom: 200, toJSON: () => {} }) as DOMRect;
+    Object.defineProperty(slider, 'clientHeight', { value: 200, configurable: true });
+    act(() => {
+      slider.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 0, clientY: 40 }));
+    });
+    const handle = container.querySelector('.w-slider-handle') as HTMLDivElement;
+    act(() => {
+      handle.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, clientX: 0, clientY: 40 }));
+    });
+    act(() => {
+      window.dispatchEvent(new MouseEvent('mousemove', { clientY: 80 }));
+      window.dispatchEvent(new MouseEvent('mouseup'));
+    });
+    act(() => {
+      root.render(<Slider disabled value={10} />);
+    });
+    expect(container.querySelector('.w-slider')?.className).toContain('disabled');
+    act(() => {
+      root.unmount();
+    });
+    container.remove();
   });
 });

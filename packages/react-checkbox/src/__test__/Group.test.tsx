@@ -10,8 +10,8 @@ const create = (element: React.ReactElement) => {
   return component;
 };
 
-const check = (component: TestRenderer.ReactTestRenderer, index: number) => {
-  const evn = { target: { type: 'checkbox', checked: true }, persist: () => {} };
+const check = (component: TestRenderer.ReactTestRenderer, index: number, checked = true) => {
+  const evn = { target: { type: 'checkbox', checked }, persist: () => {} };
   act(() => component.root.findAllByType('input')[index].props.onChange(evn));
 };
 
@@ -28,6 +28,8 @@ describe('<Checkbox.Group />', () => {
     check(component, 1);
     expect(onChange.mock.calls[0][1]).toEqual(['a', 'b']);
     expect(value).toEqual(['a']);
+    check(component, 0, false);
+    expect(onChange.mock.calls[1][1]).toEqual(['b']);
   });
 
   it('Should render again when the values are put in a state', () => {
@@ -38,6 +40,7 @@ describe('<Checkbox.Group />', () => {
           <Checkbox.Group value={value} onChange={(_, values) => setValue(values)}>
             <Checkbox value="a">A</Checkbox>
             <Checkbox value="b">B</Checkbox>
+            text
           </Checkbox.Group>
           <p>{value.join()}</p>
         </div>

@@ -51,4 +51,20 @@ describe('<PinCode />', () => {
     act(() => component.update(<PinCode value={['', '']} />));
     expect(getValues(component)).toEqual(['1', '']);
   });
+
+  it('Should handle empty input, focus, blur and backspace', () => {
+    const onBlur = jest.fn();
+    const onFocus = jest.fn();
+    const component = create(
+      <PinCode value={['1', '']} autoFocus disabled={false} onBlur={onBlur} onFocus={onFocus} />,
+    );
+    const inputs = component.root.findAllByType('input');
+    act(() => inputs[0].props.onFocus({}));
+    act(() => inputs[0].props.onBlur({}));
+    expect(onFocus).toHaveBeenCalled();
+    expect(onBlur).toHaveBeenCalled();
+    act(() => inputs[1].props.onKeyDown({ currentTarget: { value: '' }, key: 'Backspace' }));
+    type(component, 0, '');
+    expect(getValues(component)[0]).toBe('');
+  });
 });

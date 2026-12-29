@@ -31,7 +31,7 @@
     "prepare": "husky install",
     "bootstrap": "lerna bootstrap",
     "bootstrap:webiste": "lerna bootstrap --scope website",
-    "test": "tsbb test --env=jsdom",
+    "test": "tsbb test",
     "coverage": "tsbb test --coverage",
     "u:version": "lerna version --no-changelog --no-push --no-git-tag-version --yes && npm run b:doc",
     "u:publish": "lerna publish from-package --yes --no-verify-access",
@@ -42,8 +42,15 @@
     "lint": "eslint . --ext .js,.jsx,.ts,.tsx"
   },
   "jest": {
+    "setupFiles": ["<rootDir>/jest.setup.js"],
     "testMatch": [
       "<rootDir>/packages/**/src/**/__test__/*.{js,jsx,ts,tsx}"
+    ],
+    "collectCoverageFrom": [
+      "<rootDir>/packages/**/src/**/*.{js,jsx,ts,tsx}",
+      "!<rootDir>/packages/**/src/**/*.d.ts",
+      "!<rootDir>/packages/**/src/**/__test__/**",
+      "!<rootDir>/packages/**/src/**/__tests__/**"
     ]
   },
   "lint-staged": {

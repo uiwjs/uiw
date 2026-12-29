@@ -5,10 +5,19 @@ import SearchSelect, { SearchSelectProps } from '../';
 const option = [
   { label: 'Apple', value: 1 },
   { label: 'Banana', value: 2 },
+  { label: 'Cherry', value: 3 },
 ];
 
-// The dropdown is not needed here, and it measures DOM nodes
-jest.mock('@uiw/react-dropdown', () => ({ __esModule: true, default: ({ children }: any) => children }));
+jest.mock('@uiw/react-dropdown', () => ({
+  __esModule: true,
+  default: ({ children, menu, onVisibleChange }: any) => (
+    <div>
+      {children}
+      {menu}
+      <button className="visible" onClick={() => onVisibleChange?.(false)} />
+    </div>
+  ),
+}));
 
 const create = (props: Partial<SearchSelectProps>) => {
   let component!: TestRenderer.ReactTestRenderer;
@@ -30,5 +39,53 @@ describe('<SearchSelect />', () => {
     expect(getText(component)).toBe('Banana');
     act(() => component.update(<SearchSelect option={option} defaultValue={1} />));
     expect(getText(component)).toBe('');
+  });
+
+  it('Should search, select, clear and remove tags', () => {
+    const onChange = jest.fn();
+    const onSearch = jest.fn();
+    const onSelect = jest.fn();
+    const single = create({ showSearch: true, allowClear: true, onChange, onSearch, onSelect, defaultValue: 1 });
+    const input = single.root.findByType('input');
+    act(() => input.props.onChange({ target: { value: 'Ban' } }));
+    expect(onSearch).toHaveBeenCalledWith('Ban');
+    const items = single.root.findAll((node) => node.props.text);
+    act(() => items[1].props.onClick());
+    expect(onSelect).toHaveBeenCalled();
+    act(() => single.root.findByProps({ className: 'visible' }).props.onClick());
+    const wrapper = single.root.findAll((node) => node.props.onMouseOver)[0];
+    act(() => wrapper.props.onMouseOver());
+    const close = single.root.findAll(
+      (node) => node.props.onClick && String(node.props.className || '').includes('colse'),
+    );
+    if (close[0]) {
+      act(() => close[0].props.onClick({ stopPropagation: () => {} }));
+    }
+    act(() => wrapper.props.onMouseLeave());
+
+    const multiple = create({
+      mode: 'multiple',
+      defaultValue: [1, 2, 3],
+      maxTagCount: 1,
+      showSearch: true,
+      allowClear: true,
+      onChange,
+    });
+    const tags = multiple.root.findAll((node) => node.props.onClose);
+    if (tags[0]) {
+      act(() => tags[0].props.onClose({ stopPropagation: () => {} }));
+    }
+    const multiInput = multiple.root.findByType('input');
+    act(() => multiInput.props.onKeyDown({ keyCode: 8 }));
+    const multiItems = multiple.root.findAll((node) => node.props.text);
+    act(() => multiItems[0].props.onClick());
+    const empty = create({ option: [], loading: true });
+    expect(JSON.stringify(empty.toJSON())).toContain('正在加载数据');
+    const none = create({ option: [] });
+    expect(JSON.stringify(none.toJSON())).toContain('没有数据');
+    const labeled = create({ labelInValue: true, value: option[0] as any });
+    expect(getText(labeled)).toBe('Apple');
+    const disabled = create({ disabled: true, defaultValue: 1 });
+    expect(disabled.root.findByType('input').props.disabled).toBe(true);
   });
 });

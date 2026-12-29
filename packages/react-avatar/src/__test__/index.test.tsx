@@ -1,5 +1,5 @@
 import React from 'react';
-import TestRenderer from 'react-test-renderer';
+import TestRenderer, { act } from 'react-test-renderer';
 import Avatar from '../';
 
 describe('<Avatar />', () => {
@@ -23,5 +23,33 @@ describe('<Avatar />', () => {
       icon: 'user',
     });
     expect(component.root.children).toHaveLength(1);
+  });
+
+  it('Should render an image and fall back after an error', () => {
+    const onError = jest.fn(() => true);
+    let component!: TestRenderer.ReactTestRenderer;
+    act(() => {
+      component = TestRenderer.create(
+        <Avatar src="/avatar.png" alt="头像" size="large" shape="square" onError={onError} />,
+      );
+    });
+    const img = component.root.findByType('img');
+    expect(img.props.src).toBe('/avatar.png');
+    act(() => img.props.onError({}));
+    expect(onError).toHaveBeenCalled();
+  });
+
+  it('Should keep the image when onError returns false', () => {
+    let component!: TestRenderer.ReactTestRenderer;
+    act(() => {
+      component = TestRenderer.create(<Avatar src="/avatar.png" onError={() => false} icon={<i>U</i>} />);
+    });
+    act(() => component.root.findByType('img').props.onError({}));
+    expect(component.root.findByType('img')).toBeTruthy();
+  });
+
+  it('Should render a custom icon element', () => {
+    const component = TestRenderer.create(<Avatar icon={<i>U</i>} />);
+    expect(component.root.findByType('i').children).toEqual(['U']);
   });
 });
