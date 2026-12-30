@@ -4603,7 +4603,7 @@ function Carousel(props, ref) {
     prevSlide: () => gotoSlide(positionRef.current - 1),
     nextSlide: () => gotoSlide(positionRef.current + 1),
     stopPlay: () => _stopPlay.current.stop()
-  }), [ref]);
+  }), [autoPlay, palyTime, childCount]);
   var gotoSlide = slidNumber => {
     _stopPlay.current.stop();
     var maxSlid = childCount - 1;
@@ -10827,23 +10827,16 @@ function TheadComponent(props) {
  * 可展开配置
  */
 function ExpandableComponent(_ref) {
-  var defaultExpand = _ref.defaultExpand,
+  var expand = _ref.expand,
     _onClick = _ref.onClick,
     expandIcon = _ref.expandIcon;
-  var _useState = (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useState)(defaultExpand),
-    expand = _useState[0],
-    setExpand = _useState[1];
   return /*#__PURE__*/(0,react_jsx_runtime_production_min_namespaceFn().jsx)("div", {
     style: {
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center'
     },
-    onClick: () => {
-      setExpand(!expand);
-      _onClick(expand);
-      // record: T, index: number, expanded: boolean
-    },
+    onClick: () => _onClick(!expand),
     children: expandIcon(expand)
   });
 }
@@ -11153,12 +11146,11 @@ function Table(props) {
         width: 50,
         align: 'center',
         render: (text, key, record, index) => {
-          var _expandable$defaultEx;
           return /*#__PURE__*/(0,react_jsx_runtime_production_min_namespaceFn().jsx)(ExpandableComponent, {
-            defaultExpand: expandable.defaultExpandAllRows === undefined ? !!((_expandable$defaultEx = expandable.defaultExpandedRowKeys) != null && _expandable$defaultEx.includes(rowKey ? record[rowKey] : index)) : !!expandable.defaultExpandAllRows,
+            expand: expandIndex.includes(rowKey ? record[rowKey] : index),
             onClick: expand => {
               expandable.onExpand == null || expandable.onExpand(expand, record, index);
-              if (expand) {
+              if (!expand) {
                 var result = expandIndex.filter(it => rowKey ? it !== record[rowKey] : it !== index);
                 expandable.onExpandedRowsChange ? expandable.onExpandedRowsChange(result) : setExpandIndex(result);
               } else {
