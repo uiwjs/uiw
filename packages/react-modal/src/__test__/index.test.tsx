@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { act as domAct, fireEvent, render, screen } from '@testing-library/react';
 import TestRenderer, { act } from 'react-test-renderer';
 import Modal from '../';
 
@@ -57,6 +58,40 @@ describe('<Modal />', () => {
       component = TestRenderer.create(<Modal isOpen usePortal={false} useButton={false} content="仅内容" />);
     });
     expect(component.root.findByProps({ className: 'w-modal-body' }).children).toEqual(['仅内容']);
+  });
+
+  it('Should call onClose for a click on the backdrop', () => {
+    jest.useFakeTimers();
+    const onClose = jest.fn();
+    function Demo() {
+      const [isOpen, setIsOpen] = useState(false);
+      return (
+        <div>
+          <button onClick={() => setIsOpen(true)}>打开</button>
+          <Modal
+            isOpen={isOpen}
+            onClose={(evn) => {
+              onClose(evn.type);
+              setIsOpen(false);
+            }}
+          >
+            内容
+          </Modal>
+        </div>
+      );
+    }
+    render(<Demo />);
+    fireEvent.click(screen.getByText('打开'));
+    fireEvent.mouseDown(document.querySelector('.w-overlay-container')!);
+    expect(onClose.mock.calls).toEqual([['mousedown']]);
+    domAct(() => {
+      jest.runAllTimers();
+    });
+    expect(screen.queryByText('内容')).toBeNull();
+
+    fireEvent.click(screen.getByText('打开'));
+    expect(screen.getByText('内容')).toBeTruthy();
+    jest.useRealTimers();
   });
 
   it('Should show a modal from the imperative API', () => {
