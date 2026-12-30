@@ -2568,6 +2568,7 @@ var Breadcrumb = /*#__PURE__*/(external_root_React_commonjs2_react_commonjs_reac
   }, other), {
     ref: ref,
     children: (external_root_React_commonjs2_react_commonjs_react_amd_react_default()().Children).map(props.children, element => {
+      if (! /*#__PURE__*/(external_root_React_commonjs2_react_commonjs_react_amd_react_default()().isValidElement)(element)) return element;
       return /*#__PURE__*/(external_root_React_commonjs2_react_commonjs_react_amd_react_default()().cloneElement)(element, Object.assign({
         separator
       }, element.props, {}));
