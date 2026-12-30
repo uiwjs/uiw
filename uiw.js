@@ -9339,7 +9339,7 @@ function Rate(props) {
     }
   }
   function onClick(e, key) {
-    if (readOnly) return;
+    if (readOnly || disabled) return;
     var currentValue = getValue(e, key);
     setValue(currentValue);
     onChange(currentValue);
@@ -9351,7 +9351,7 @@ function Rate(props) {
       var halfon = value <= idx + 0.5 && Math.ceil(value) - 1 === idx && hoverCount === -1 || hoverCount === idx + 0.5;
       var activeCls = [prefixCls + "-hight", idx + 1 <= value && hoverCount === -1 ? 'star-on' : null, idx + 1 <= hoverCount ? 'hover-on' : null, halfon ? 'half-on' : null].filter(Boolean).join(' ').trim();
       var props = {};
-      if (!readOnly) {
+      if (!readOnly && !disabled) {
         props.onClick = e => onClick(e, idx);
         props.onMouseMove = e => onMouseMove(e, idx);
       }
