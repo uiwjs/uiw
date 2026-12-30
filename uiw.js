@@ -10353,7 +10353,7 @@ function Slider(props) {
     }
     var num = equal * (percent / 100) + 0.5;
     var numFloor = Math.floor(num);
-    var vals = numFloor * step + min;
+    var vals = Math.min(numFloor * step + min, max);
     return vals;
   }
   function onHandleBtnDown(idx, env) {
