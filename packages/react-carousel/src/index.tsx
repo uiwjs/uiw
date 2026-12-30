@@ -54,7 +54,7 @@ function Carousel(props: CarouselProps, ref: React.ForwardedRef<CarouselRef>) {
       nextSlide: () => gotoSlide(positionRef.current + 1),
       stopPlay: () => stopPlay.current.stop(),
     }),
-    [ref],
+    [autoPlay, palyTime, childCount],
   );
 
   const gotoSlide = (slidNumber: number) => {
