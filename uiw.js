@@ -4260,8 +4260,8 @@ function DatePicker(props) {
     selectPanelDate = _useState3[0],
     setSelectPanelDate = _useState3[1];
   (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => {
+    setSelectDate(date);
     if (date) {
-      setSelectDate(date);
       setSelectPanelDate(date);
     }
   }, [date]);
