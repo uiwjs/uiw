@@ -1614,9 +1614,6 @@ function Overlay(props) {
       setIsOpen(true);
     }
   }, [visible]);
-
-  // Unlock the page when the overlay is removed while it is open
-  (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => isOpen ? overlayWillClose : undefined, [isOpen]);
   var decoratedChild = typeof children === 'object' ? (/*#__PURE__*/(0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().cloneElement)(children, helpers_esm_extends_extends({}, dialogProps, {
     style: helpers_esm_extends_extends({}, children.props.style, dialogProps.style),
     className: [children.props.className, prefixCls + "-content"].filter(Boolean).join(' ').trim(),
