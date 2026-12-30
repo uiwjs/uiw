@@ -229,14 +229,10 @@ export default function Table<T extends { [key: string]: V }, V>(props: TablePro
           render: (text, key, record, index) => {
             return (
               <ExpandableComponent
-                defaultExpand={
-                  expandable.defaultExpandAllRows === undefined
-                    ? !!expandable.defaultExpandedRowKeys?.includes(rowKey ? record[rowKey] : index)
-                    : !!expandable.defaultExpandAllRows
-                }
+                expand={expandIndex.includes(rowKey ? record[rowKey] : index)}
                 onClick={(expand) => {
                   expandable.onExpand?.(expand, record, index);
-                  if (expand) {
+                  if (!expand) {
                     const result = expandIndex.filter((it) => (rowKey ? it !== record[rowKey] : it !== index));
                     expandable.onExpandedRowsChange ? expandable.onExpandedRowsChange(result) : setExpandIndex(result);
                   } else {

@@ -1,23 +1,18 @@
-import React, { useState } from 'react';
+import React from 'react';
 
-interface ExpandableProps<T> {
+interface ExpandableProps {
   onClick: (expand: boolean) => void;
   expandIcon: (expanded: boolean) => React.ReactNode;
-  defaultExpand: boolean;
+  expand: boolean;
 }
 /**
  * 可展开配置
  */
-export default function ExpandableComponent<T>({ defaultExpand, onClick, expandIcon }: ExpandableProps<T>) {
-  const [expand, setExpand] = useState<boolean>(defaultExpand);
+export default function ExpandableComponent({ expand, onClick, expandIcon }: ExpandableProps) {
   return (
     <div
       style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
-      onClick={() => {
-        setExpand(!expand);
-        onClick(expand);
-        // record: T, index: number, expanded: boolean
-      }}
+      onClick={() => onClick(!expand)}
       children={expandIcon(expand)}
     />
   );
