@@ -45,6 +45,44 @@ describe('<Overlay />', () => {
     expect(onClose).toHaveBeenCalled();
   });
 
+  it('Should open again while it is still closing', () => {
+    jest.useFakeTimers();
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    const render = (isOpen: boolean) => {
+      act(() => {
+        root.render(
+          <Overlay isOpen={isOpen} timeout={300}>
+            <div className="reopen">内容</div>
+          </Overlay>,
+        );
+      });
+    };
+    const wait = (ms: number) => {
+      act(() => {
+        jest.advanceTimersByTime(ms);
+      });
+    };
+    render(true);
+    wait(1000);
+    render(false);
+    wait(100);
+    render(true);
+    wait(1000);
+    expect(document.querySelector('.reopen')).not.toBeNull();
+    expect(document.body.className).toContain('w-overlay-open');
+    render(false);
+    wait(1000);
+    expect(document.querySelector('.reopen')).toBeNull();
+    expect(document.body.className).not.toContain('w-overlay-open');
+    act(() => {
+      root.unmount();
+    });
+    container.remove();
+    jest.useRealTimers();
+  });
+
   it('Should keep the overlay open when the mask is not closable', () => {
     const onClose = jest.fn();
     let component!: TestRenderer.ReactTestRenderer;

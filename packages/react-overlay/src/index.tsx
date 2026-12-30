@@ -74,6 +74,11 @@ export default function Overlay(props: OverlayProps) {
   useEffect(() => {
     if (isOpen !== props.isOpen && props.isOpen) {
       setVisible(true);
+      if (visible) {
+        // It is still closing, so the effect of `visible` does not run again
+        overlayWillOpen();
+        setIsOpen(true);
+      }
     }
     if (isOpen !== props.isOpen && !props.isOpen) {
       overlayWillClose();
