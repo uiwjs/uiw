@@ -1,6 +1,6 @@
 {
   "name": "@uiw/react-search-select",
-  "version": "4.22.9",
+  "version": "4.22.10",
   "description": "SearchSelect component",
   "author": "Kenny Wong <wowohoo@qq.com>",
   "funding": "https://jaywcjlove.github.io/#/sponsor",
@@ -46,12 +46,12 @@
   },
   "dependencies": {
     "@babel/runtime": "~7.23.0",
-    "@uiw/react-dropdown": "4.22.9",
-    "@uiw/react-icon": "4.22.9",
-    "@uiw/react-input": "4.22.9",
-    "@uiw/react-loader": "4.22.9",
-    "@uiw/react-menu": "4.22.9",
-    "@uiw/react-tag": "4.22.9",
-    "@uiw/utils": "4.22.9"
+    "@uiw/react-dropdown": "4.22.10",
+    "@uiw/react-icon": "4.22.10",
+    "@uiw/react-input": "4.22.10",
+    "@uiw/react-loader": "4.22.10",
+    "@uiw/react-menu": "4.22.10",
+    "@uiw/react-tag": "4.22.10",
+    "@uiw/utils": "4.22.10"
   }
 }
