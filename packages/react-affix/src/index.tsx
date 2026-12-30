@@ -49,6 +49,12 @@ export default class Affix extends React.Component<AffixProps, AffixState> {
       this.setTargetEventListeners();
     });
   }
+  componentDidUpdate(_: AffixProps, prevState: AffixState) {
+    const affixed = !!this.state.affixStyle;
+    if (affixed !== !!prevState.affixStyle) {
+      this.props.onChange?.(affixed);
+    }
+  }
   componentWillUnmount() {
     this.clearEventListeners();
     clearTimeout(this.timeout);
@@ -101,11 +107,7 @@ export default class Affix extends React.Component<AffixProps, AffixState> {
     }
   }
   setAffixStyle(affixStyle?: React.CSSProperties) {
-    const { onChange } = this.props;
-    const affixed = !!this.state.affixStyle;
-    this.setState({ affixStyle }, () => {
-      onChange && onChange(affixed);
-    });
+    this.setState({ affixStyle });
   }
   setPlaceholderStyle(placeholderStyle?: React.CSSProperties) {
     this.setState({ placeholderStyle });
