@@ -33,6 +33,7 @@
     "bootstrap:webiste": "lerna bootstrap --scope website",
     "test": "tsbb test",
     "coverage": "tsbb test --coverage",
+    "version": "lerna version --exact --force-publish --no-push --no-git-tag-version",
     "u:version": "lerna version --no-changelog --no-push --no-git-tag-version --yes && npm run b:doc",
     "u:publish": "lerna publish from-package --yes --no-verify-access",
     "remove": "lerna exec \"rm -rf node_modules package-lock.json\"",
