@@ -81,6 +81,40 @@ describe('<Form />', () => {
     act(() => ref.current.onSubmit({ preventDefault: () => {} }));
   });
 
+  it('Should keep all values when setFieldValue is called more than once', () => {
+    const ref = React.createRef<any>();
+    let component!: TestRenderer.ReactTestRenderer;
+    act(() => {
+      component = TestRenderer.create(
+        <Form
+          ref={ref}
+          fields={{
+            province: {
+              initialValue: 'a',
+              children: <Input onChange={() => ref.current.setFieldValue('city', '')} />,
+            },
+            city: { initialValue: 'a1', children: <Input /> },
+          }}
+        >
+          {({ fields }) => (
+            <div>
+              {fields!.province}
+              {fields!.city}
+            </div>
+          )}
+        </Form>,
+      );
+    });
+    act(() => {
+      ref.current.setFieldValue('province', 'b');
+      ref.current.setFieldValue('city', 'b1');
+    });
+    expect(ref.current.getFieldValues()).toEqual({ province: 'b', city: 'b1' });
+    // Another field is reset in the onChange of a field
+    act(() => component.root.findAllByType('input')[0].props.onChange({ target: { value: 'c' } }));
+    expect(ref.current.getFieldValues()).toEqual({ province: 'c', city: '' });
+  });
+
   it('Should show validation errors and inline labels', () => {
     const onSubmitError = jest.fn(() => ({ name: '必填' }));
     let component!: TestRenderer.ReactTestRenderer;
