@@ -1614,6 +1614,9 @@ function Overlay(props) {
       setIsOpen(true);
     }
   }, [visible]);
+
+  // Unlock the page when the overlay is removed while it is open
+  (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => isOpen ? overlayWillClose : undefined, [isOpen]);
   var decoratedChild = typeof children === 'object' ? (/*#__PURE__*/(0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().cloneElement)(children, helpers_esm_extends_extends({}, dialogProps, {
     style: helpers_esm_extends_extends({}, children.props.style, dialogProps.style),
     className: [children.props.className, prefixCls + "-content"].filter(Boolean).join(' ').trim(),
@@ -5982,17 +5985,13 @@ function InternalCollapse(props, ref) {
       }
     }
     setActiveKey(keys);
+    onChange && onChange(keys);
   }
   (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useMemo)(() => {
     if (propsActiveKey !== activeKey) {
       setActiveKey(toArray(propsActiveKey));
     }
   }, [propsActiveKey]);
-  (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useMemo)(() => {
-    if (propsActiveKey !== activeKey) {
-      onChange && onChange(activeKey);
-    }
-  }, [activeKey, propsActiveKey]);
   return /*#__PURE__*/(0,react_jsx_runtime_production_min_namespaceFn().jsx)("div", react_collapse_node_modules_babel_runtime_helpers_esm_extends_extends({
     className: cls
   }, resetProps, {
