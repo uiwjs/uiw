@@ -52,17 +52,13 @@ function InternalCollapse(props: CollapseProps, ref: React.ForwardedRef<HTMLDivE
       }
     }
     setActiveKey(keys);
+    onChange && onChange(keys);
   }
   useMemo(() => {
     if (propsActiveKey !== activeKey) {
       setActiveKey(toArray(propsActiveKey));
     }
   }, [propsActiveKey]);
-  useMemo(() => {
-    if (propsActiveKey !== activeKey) {
-      onChange && onChange(activeKey);
-    }
-  }, [activeKey, propsActiveKey]);
   return (
     <div className={cls} {...resetProps} ref={ref}>
       {React.Children.map(children, (child: any, index) => {

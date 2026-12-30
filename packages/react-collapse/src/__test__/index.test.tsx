@@ -73,6 +73,60 @@ describe('<Collapse />', () => {
     expect(container.querySelectorAll('.w-collapse-active')).toHaveLength(0);
   });
 
+  it('Should call onChange only when a panel is clicked', () => {
+    const onChange = jest.fn();
+    let setKeys!: (keys: string[]) => void;
+    const Demo = () => {
+      const [keys, set] = React.useState(['1']);
+      setKeys = set;
+      return (
+        <Collapse
+          activeKey={keys}
+          onChange={(value) => {
+            onChange(value);
+            // Without the limit, a failure is an endless loop
+            if (onChange.mock.calls.length < 10) set(value);
+          }}
+        >
+          <Collapse.Panel header="一" key="1">
+            内容一
+          </Collapse.Panel>
+          <Collapse.Panel header="二" key="2">
+            内容二
+          </Collapse.Panel>
+        </Collapse>
+      );
+    };
+    const getActive = () =>
+      Array.from(container.querySelectorAll('.w-collapse-active .w-collapse-title')).map((node) => node.textContent);
+    act(() => {
+      root.render(<Demo />);
+    });
+    act(() => setKeys(['2']));
+    expect(onChange).not.toHaveBeenCalled();
+    expect(getActive()).toEqual(['二']);
+    act(() => {
+      (container.querySelectorAll('.w-collapse-header')[0] as HTMLElement).click();
+    });
+    expect(onChange.mock.calls).toEqual([[['2', '1']]]);
+    expect(getActive()).toEqual(['一', '二']);
+  });
+
+  it('Should not call onChange for the first render', () => {
+    const onChange = jest.fn();
+    act(() => {
+      root.render(
+        <Collapse activeKey="1" onChange={onChange}>
+          <Collapse.Panel header="一" key="1">
+            内容一
+          </Collapse.Panel>
+        </Collapse>,
+      );
+    });
+    expect(container.querySelectorAll('.w-collapse-active')).toHaveLength(1);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
   it('Should toggle more than one panel', () => {
     const onChange = jest.fn();
     act(() => {
