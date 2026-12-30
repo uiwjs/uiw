@@ -7463,18 +7463,16 @@ function Form(props, ref) {
     }));
   }
   function setFields(fields) {
-    var tempData = react_form_node_modules_babel_runtime_helpers_esm_extends_extends({}, data, {
+    setData(data => react_form_node_modules_babel_runtime_helpers_esm_extends_extends({}, data, {
       current: fields
-    });
-    setData(tempData);
+    }));
   }
   function setFieldValue(fieldName, value) {
-    var tempData = react_form_node_modules_babel_runtime_helpers_esm_extends_extends({}, data, {
+    setData(data => react_form_node_modules_babel_runtime_helpers_esm_extends_extends({}, data, {
       current: react_form_node_modules_babel_runtime_helpers_esm_extends_extends({}, data.current, {
         [fieldName]: value
       })
-    });
-    setData(tempData);
+    }));
   }
   function handleChange(name, validator, element, cb) {
     return (env, list) => {
@@ -9591,6 +9589,15 @@ function SearchSelect(props) {
     }
   }, [JSON.stringify(value)]);
 
+  // The options of the value can load after it
+  (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => {
+    if (labelInValue || !valueVerify(value)) return;
+    var count = Array.isArray(value) ? value.length : 1;
+    if (selectedValue.length < Math.min(count, valueAmount != null ? valueAmount : count)) {
+      selectedValueChange(value);
+    }
+  }, [props.option]);
+
   // After the effect of the value, which clears the selection when there is none
   (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => {
     if (!valueVerify(value) && valueVerify(defaultValue)) {
@@ -9611,7 +9618,9 @@ function SearchSelect(props) {
       }
     } else {
       if (Array.isArray(changeValue)) {
-        opts = changeValue.map(v => getSelectOption(option, v)).filter(m => !!m);
+        // A search can remove the options of the selected items
+        var options = [...option, ...selectedValue];
+        opts = changeValue.map(v => getSelectOption(options, v)).filter(m => !!m);
       } else {
         var findResult = getSelectOption(option, changeValue);
         if (findResult) {
