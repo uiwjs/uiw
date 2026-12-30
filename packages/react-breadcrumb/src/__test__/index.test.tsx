@@ -27,4 +27,16 @@ describe('<Breadcrumb />', () => {
       }
     }
   });
+
+  it('Should skip a child that is null or false', () => {
+    const component = TestRenderer.create(
+      <Breadcrumb>
+        <Breadcrumb.Item>Home</Breadcrumb.Item>
+        {false && <Breadcrumb.Item>Library</Breadcrumb.Item>}
+        {null}
+        <Breadcrumb.Item active>Data</Breadcrumb.Item>
+      </Breadcrumb>,
+    );
+    expect((component.toJSON() as any).children).toHaveLength(2);
+  });
 });
