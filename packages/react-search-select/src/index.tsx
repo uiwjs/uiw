@@ -101,6 +101,15 @@ export default function SearchSelect(props: SearchSelectProps) {
     }
   }, [JSON.stringify(value)]);
 
+  // The options of the value can load after it
+  useEffect(() => {
+    if (labelInValue || !valueVerify(value)) return;
+    const count = Array.isArray(value) ? value.length : 1;
+    if (selectedValue.length < Math.min(count, valueAmount ?? count)) {
+      selectedValueChange(value!);
+    }
+  }, [props.option]);
+
   // After the effect of the value, which clears the selection when there is none
   useEffect(() => {
     if (!valueVerify(value) && valueVerify(defaultValue)) {
@@ -125,7 +134,9 @@ export default function SearchSelect(props: SearchSelectProps) {
       }
     } else {
       if (Array.isArray(changeValue)) {
-        opts = changeValue.map((v) => getSelectOption(option, v as ValueType)!).filter((m) => !!m);
+        // A search can remove the options of the selected items
+        const options = [...option, ...selectedValue];
+        opts = changeValue.map((v) => getSelectOption(options, v as ValueType)!).filter((m) => !!m);
       } else {
         const findResult = getSelectOption(option, changeValue as ValueType);
         if (findResult) {

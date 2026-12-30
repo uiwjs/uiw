@@ -1,5 +1,6 @@
 import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
+import Tag from '@uiw/react-tag';
 import SearchSelect, { SearchSelectProps } from '../';
 
 const option = [
@@ -27,6 +28,8 @@ const create = (props: Partial<SearchSelectProps>) => {
   return component;
 };
 const getText = (component: TestRenderer.ReactTestRenderer) => component.root.findByType('input').props.value;
+const getTags = (component: TestRenderer.ReactTestRenderer) =>
+  component.root.findAllByType(Tag).map((tag) => tag.findAllByType('span')[1].children.join(''));
 
 describe('<SearchSelect />', () => {
   it('Should select the defaultValue', () => {
@@ -39,6 +42,37 @@ describe('<SearchSelect />', () => {
     expect(getText(component)).toBe('Banana');
     act(() => component.update(<SearchSelect option={option} defaultValue={1} />));
     expect(getText(component)).toBe('');
+  });
+
+  it('Should show the value when its options load later', () => {
+    const single = create({ option: [], value: 1 });
+    expect(getText(single)).toBe('');
+    act(() => single.update(<SearchSelect option={option} value={1} />));
+    expect(getText(single)).toBe('Apple');
+
+    const multiple = create({ option: [], mode: 'multiple', value: [1, 3] });
+    act(() => multiple.update(<SearchSelect option={option} mode="multiple" value={[1, 3]} />));
+    expect(getTags(multiple)).toEqual(['Apple', 'Cherry']);
+  });
+
+  it('Should keep the selected items when a search changes the options', () => {
+    const onChange = jest.fn();
+    const props: Partial<SearchSelectProps> = { mode: 'multiple', showSearch: true, onChange };
+    const component = create({ ...props, value: [1] });
+    act(() => component.root.findByType('input').props.onChange({ target: { value: 'Ban' } }));
+    act(() => component.update(<SearchSelect {...props} option={[option[1]]} value={[1]} />));
+    expect(getText(component)).toBe('Ban');
+    act(() => component.root.findAll((node) => node.props.text === 'Banana')[0].props.onClick());
+    expect(onChange).toHaveBeenLastCalledWith([1, 2]);
+    act(() => component.update(<SearchSelect {...props} option={[option[1]]} value={[1, 2]} />));
+    expect(getTags(component)).toEqual(['Apple', 'Banana']);
+  });
+
+  it('Should not replace the typed text when the options change', () => {
+    const component = create({ showSearch: true, value: 1 });
+    act(() => component.root.findByType('input').props.onChange({ target: { value: 'Ban' } }));
+    act(() => component.update(<SearchSelect showSearch option={[option[1]]} value={1} />));
+    expect(getText(component)).toBe('Ban');
   });
 
   it('Should search, select, clear and remove tags', () => {
