@@ -1,5 +1,5 @@
 /**! 
- * @uiw/copy-to-clipboard v1.0.21 
+ * @uiw/copy-to-clipboard v1.0.22 
  * Copy to clipboard. 
  * 
  * Copyright (c) 2026 Kenny Wang 
