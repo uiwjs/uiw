@@ -12611,9 +12611,12 @@ function Transfer(props) {
       rightOpionSet(value || []);
       selectOption.clear();
       value == null || value.forEach(selectd => selectOption.set(selectd.key, selectd.label));
-      hiddenNode(child => !!(value != null && value.find(selectd => child.key === selectd.key)));
     }
   }, [JSON.stringify(value)]);
+  (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => {
+    var searchValue = searchValueLeft.trim();
+    hiddenNode(child => !!(value != null && value.find(selectd => child.key === selectd.key)) || !!searchValue && !child.label.includes(searchValue));
+  }, [JSON.stringify(value), options]);
   var hiddenNode = callBackfn => {
     selectedOptionsShowCount.current = 0;
     var hiddenNodeForSeach = childrens => {
@@ -12632,8 +12635,8 @@ function Transfer(props) {
         }
       });
     };
-    hiddenNodeForSeach(selectedOptions);
-    selectedOptionSet([...selectedOptions]);
+    hiddenNodeForSeach(options || []);
+    selectedOptionSet([...(options || [])]);
   };
   var getOptionsRecursion = (childrens, selectOption, isAdd) => {
     var addOrDel = (key, label, isAdd) => {
