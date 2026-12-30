@@ -17,7 +17,7 @@ export function Col(props: ColProps = {}) {
     span ? `${prefixCls}-${span}` : null,
     fixed ? `${prefixCls}-fixed` : null,
     align ? `${prefixCls}-align-${align}` : null,
-    fixed ? `${prefixCls}-grow-${grow}` : null,
+    grow ? `${prefixCls}-grow-${grow}` : null,
   ]
     .filter(Boolean)
     .join(' ')
