@@ -291,15 +291,30 @@ export default React.forwardRef<OverlayTriggerRef, OverlayTriggerProps>((props, 
     };
   }
   if (trigger === 'focus' && !disabled) {
-    triggerProps.onFocus = () => handleShow();
+    triggerProps.onFocus = (e) => {
+      const { onFocus } = getChildProps() as any;
+      handleShow();
+      if (onFocus) onFocus(e);
+    };
   }
 
   if (trigger === 'hover' && !disabled) {
-    triggerProps.onMouseOver = triggerProps.onMouseEnter = (e) => {
+    const { onMouseOver, onMouseEnter, onMouseOut, onMouseLeave } = getChildProps() as any;
+    triggerProps.onMouseOver = (e) => {
       handleMouseOverOut(handleShow, e, 'fromElement');
+      onMouseOver?.(e);
     };
-    triggerProps.onMouseOut = triggerProps.onMouseLeave = (e) => {
+    triggerProps.onMouseEnter = (e) => {
+      handleMouseOverOut(handleShow, e, 'fromElement');
+      onMouseEnter?.(e);
+    };
+    triggerProps.onMouseOut = (e) => {
       handleMouseOverOut(handleHide, e, 'toElement');
+      onMouseOut?.(e);
+    };
+    triggerProps.onMouseLeave = (e) => {
+      handleMouseOverOut(handleHide, e, 'toElement');
+      onMouseLeave?.(e);
     };
     if (overlayProps.dialogProps) {
       overlayProps.dialogProps!.onMouseLeave = (e) => {
