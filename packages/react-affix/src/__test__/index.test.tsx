@@ -1,6 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { act } from 'react-dom/test-utils';
+import { fireEvent, render } from '@testing-library/react';
 import TestRenderer, { act as rendererAct } from 'react-test-renderer';
 import Affix from '../';
 import { getDefaultTarget, getOffset, getTargetRect } from '../utils';
@@ -78,6 +79,29 @@ describe('<Affix />', () => {
       root.unmount();
     });
     container.remove();
+  });
+
+  it('Should call onChange with the new state, only when it changes', () => {
+    const onChange = jest.fn();
+    const { container } = render(<Affix onChange={onChange}>固定</Affix>);
+    act(() => {
+      jest.runOnlyPendingTimers();
+    });
+    const box = container.firstElementChild as HTMLDivElement;
+    Object.defineProperty(box, 'offsetParent', { value: document.body });
+    const scrollTo = (y: number) => {
+      box.getBoundingClientRect = () => ({ y, top: y, left: 0, width: 100, height: 20 }) as DOMRect;
+      fireEvent.scroll(window);
+    };
+
+    scrollTo(50);
+    expect(onChange.mock.calls).toEqual([]);
+    scrollTo(-10);
+    scrollTo(-20);
+    expect(onChange.mock.calls).toEqual([[true]]);
+    scrollTo(30);
+    scrollTo(50);
+    expect(onChange.mock.calls).toEqual([[true], [false]]);
   });
 });
 
