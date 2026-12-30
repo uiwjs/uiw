@@ -67,9 +67,17 @@ function Transfer(props: TransferProps) {
 
       selectOption.clear();
       value?.forEach((selectd) => selectOption.set(selectd.key, selectd.label));
-      hiddenNode((child) => !!value?.find((selectd) => child.key === selectd.key));
     }
   }, [JSON.stringify(value)]);
+
+  useEffect(() => {
+    const searchValue = searchValueLeft.trim();
+    hiddenNode(
+      (child) =>
+        !!value?.find((selectd) => child.key === selectd.key) ||
+        (!!searchValue && !(child.label as string).includes(searchValue)),
+    );
+  }, [JSON.stringify(value), options]);
 
   const hiddenNode = (callBackfn: (child: TreeData) => boolean) => {
     selectedOptionsShowCount.current = 0;
@@ -88,8 +96,8 @@ function Transfer(props: TransferProps) {
         }
       });
     };
-    hiddenNodeForSeach(selectedOptions);
-    selectedOptionSet([...selectedOptions]);
+    hiddenNodeForSeach(options || []);
+    selectedOptionSet([...(options || [])]);
   };
 
   const getOptionsRecursion = (childrens: TreeData[], selectOption: Map<string | number, string>, isAdd: boolean) => {
