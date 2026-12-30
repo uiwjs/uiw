@@ -3376,14 +3376,34 @@ var normalizeDelay = delay => delay && typeof delay === 'object' ? delay : {
     };
   }
   if (trigger === 'focus' && !disabled) {
-    triggerProps.onFocus = () => handleShow();
+    triggerProps.onFocus = e => {
+      var _ref2 = getChildProps(),
+        onFocus = _ref2.onFocus;
+      handleShow();
+      if (onFocus) onFocus(e);
+    };
   }
   if (trigger === 'hover' && !disabled) {
-    triggerProps.onMouseOver = triggerProps.onMouseEnter = e => {
+    var _ref3 = getChildProps(),
+      onMouseOver = _ref3.onMouseOver,
+      onMouseEnter = _ref3.onMouseEnter,
+      onMouseOut = _ref3.onMouseOut,
+      onMouseLeave = _ref3.onMouseLeave;
+    triggerProps.onMouseOver = e => {
       handleMouseOverOut(handleShow, e, 'fromElement');
+      onMouseOver == null || onMouseOver(e);
     };
-    triggerProps.onMouseOut = triggerProps.onMouseLeave = e => {
+    triggerProps.onMouseEnter = e => {
+      handleMouseOverOut(handleShow, e, 'fromElement');
+      onMouseEnter == null || onMouseEnter(e);
+    };
+    triggerProps.onMouseOut = e => {
       handleMouseOverOut(handleHide, e, 'toElement');
+      onMouseOut == null || onMouseOut(e);
+    };
+    triggerProps.onMouseLeave = e => {
+      handleMouseOverOut(handleHide, e, 'toElement');
+      onMouseLeave == null || onMouseLeave(e);
     };
     if (overlayProps.dialogProps) {
       overlayProps.dialogProps.onMouseLeave = e => {
