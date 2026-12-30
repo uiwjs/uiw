@@ -4603,7 +4603,7 @@ function Carousel(props, ref) {
     prevSlide: () => gotoSlide(positionRef.current - 1),
     nextSlide: () => gotoSlide(positionRef.current + 1),
     stopPlay: () => _stopPlay.current.stop()
-  }), [autoPlay, palyTime, childCount]);
+  }), [ref]);
   var gotoSlide = slidNumber => {
     _stopPlay.current.stop();
     var maxSlid = childCount - 1;
