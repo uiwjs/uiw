@@ -159,13 +159,11 @@ function Form<T>(props: FormProps<T>, ref: React.ForwardedRef<FormRefType | unde
   }
 
   function setFields(fields: FormState['current']) {
-    const tempData = { ...data, current: fields };
-    setData(tempData);
+    setData((data) => ({ ...data, current: fields }));
   }
 
   function setFieldValue<V>(fieldName: string, value: V) {
-    const tempData = { ...data, current: { ...data.current, [fieldName]: value } };
-    setData(tempData);
+    setData((data) => ({ ...data, current: { ...data.current, [fieldName]: value } }));
   }
 
   function handleChange(
