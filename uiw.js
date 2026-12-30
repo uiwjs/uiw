@@ -9589,15 +9589,6 @@ function SearchSelect(props) {
     }
   }, [JSON.stringify(value)]);
 
-  // The options of the value can load after it
-  (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => {
-    if (labelInValue || !valueVerify(value)) return;
-    var count = Array.isArray(value) ? value.length : 1;
-    if (selectedValue.length < Math.min(count, valueAmount != null ? valueAmount : count)) {
-      selectedValueChange(value);
-    }
-  }, [props.option]);
-
   // After the effect of the value, which clears the selection when there is none
   (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => {
     if (!valueVerify(value) && valueVerify(defaultValue)) {
@@ -9618,9 +9609,7 @@ function SearchSelect(props) {
       }
     } else {
       if (Array.isArray(changeValue)) {
-        // A search can remove the options of the selected items
-        var options = [...option, ...selectedValue];
-        opts = changeValue.map(v => getSelectOption(options, v)).filter(m => !!m);
+        opts = changeValue.map(v => getSelectOption(option, v)).filter(m => !!m);
       } else {
         var findResult = getSelectOption(option, changeValue);
         if (findResult) {
