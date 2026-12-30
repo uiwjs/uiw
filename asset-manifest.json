@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/static/css/main.b1704aae.css",
-    "main.js": "/static/js/main.415c63ac.js",
+    "main.js": "/static/js/main.d72be043.js",
     "static/css/8016.6e51dcf9.chunk.css": "/static/css/8016.6e51dcf9.chunk.css",
     "static/js/8016.1b95e4eb.chunk.js": "/static/js/8016.1b95e4eb.chunk.js",
     "static/css/4358.97121c09.chunk.css": "/static/css/4358.97121c09.chunk.css",
@@ -157,7 +157,7 @@
     "static/js/3627.fb1ab14f.js": "/static/js/3627.fb1ab14f.js",
     "index.html": "/index.html",
     "main.b1704aae.css.map": "/static/css/main.b1704aae.css.map",
-    "main.415c63ac.js.map": "/static/js/main.415c63ac.js.map",
+    "main.d72be043.js.map": "/static/js/main.d72be043.js.map",
     "8016.6e51dcf9.chunk.css.map": "/static/css/8016.6e51dcf9.chunk.css.map",
     "8016.1b95e4eb.chunk.js.map": "/static/js/8016.1b95e4eb.chunk.js.map",
     "4358.97121c09.chunk.css.map": "/static/css/4358.97121c09.chunk.css.map",
@@ -318,6 +318,6 @@
     "static/js/vendors-react.7a9d6d2a.js",
     "static/js/3627.fb1ab14f.js",
     "static/css/main.b1704aae.css",
-    "static/js/main.415c63ac.js"
+    "static/js/main.d72be043.js"
   ]
 }
