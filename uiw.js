@@ -4603,7 +4603,7 @@ function Carousel(props, ref) {
     prevSlide: () => gotoSlide(positionRef.current - 1),
     nextSlide: () => gotoSlide(positionRef.current + 1),
     stopPlay: () => _stopPlay.current.stop()
-  }), [ref]);
+  }), [autoPlay, palyTime, childCount]);
   var gotoSlide = slidNumber => {
     _stopPlay.current.stop();
     var maxSlid = childCount - 1;
@@ -8418,7 +8418,11 @@ class Container extends ((external_root_React_commonjs2_react_commonjs_react_amd
           usePortal: false,
           hasBackdrop: false,
           isOpen: isOpen,
-          content: description
+          content: description,
+          onClosed: node => {
+            this.closed(key, placement);
+            alertProps.onClosed == null || alertProps.onClosed(node);
+          }
         }), key);
       })
     });
