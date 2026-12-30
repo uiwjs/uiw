@@ -134,4 +134,23 @@ describe('<Overlay />', () => {
     });
     container.remove();
   });
+
+  it('Should remove the class of the body when it is unmounted while open', () => {
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    act(() => {
+      root.render(
+        <Overlay isOpen>
+          <div>内容</div>
+        </Overlay>,
+      );
+    });
+    expect(document.body.className).toContain('w-overlay-open');
+    act(() => {
+      root.unmount();
+    });
+    expect(document.body.className).not.toContain('w-overlay-open');
+    container.remove();
+  });
 });

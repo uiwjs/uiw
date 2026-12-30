@@ -93,6 +93,9 @@ export default function Overlay(props: OverlayProps) {
     }
   }, [visible]);
 
+  // Unlock the page when the overlay is removed while it is open
+  useEffect(() => (isOpen ? overlayWillClose : undefined), [isOpen]);
+
   const decoratedChild =
     typeof children === 'object' ? (
       cloneElement(children, {
