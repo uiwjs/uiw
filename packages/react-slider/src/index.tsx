@@ -122,7 +122,7 @@ export default function Slider(props: SliderProps) {
 
     const num = equal * (percent / 100) + 0.5;
     const numFloor = Math.floor(num);
-    const vals = numFloor * step + min;
+    const vals = Math.min(numFloor * step + min, max);
     return vals;
   }
 
