@@ -449,6 +449,13 @@ class Affix extends ((external_root_React_commonjs2_react_commonjs_react_amd_rea
       this.setTargetEventListeners();
     });
   }
+  componentDidUpdate(_, prevState) {
+    var affixed = !!this.state.affixStyle;
+    if (affixed !== !!prevState.affixStyle) {
+      var _this$props$onChange, _this$props;
+      (_this$props$onChange = (_this$props = this.props).onChange) == null || _this$props$onChange.call(_this$props, affixed);
+    }
+  }
   componentWillUnmount() {
     this.clearEventListeners();
     clearTimeout(this.timeout);
@@ -500,12 +507,8 @@ class Affix extends ((external_root_React_commonjs2_react_commonjs_react_amd_rea
     }
   }
   setAffixStyle(affixStyle) {
-    var onChange = this.props.onChange;
-    var affixed = !!this.state.affixStyle;
     this.setState({
       affixStyle
-    }, () => {
-      onChange && onChange(affixed);
     });
   }
   setPlaceholderStyle(placeholderStyle) {
@@ -528,15 +531,15 @@ class Affix extends ((external_root_React_commonjs2_react_commonjs_react_amd_rea
     });
   }
   render() {
-    var _this$props = this.props,
-      prefixCls = _this$props.prefixCls,
-      className = _this$props.className,
-      children = _this$props.children,
-      offsetTop = _this$props.offsetTop,
-      offsetBottom = _this$props.offsetBottom,
-      target = _this$props.target,
-      onChange = _this$props.onChange,
-      resetProps = _objectWithoutPropertiesLoose(_this$props, _excluded);
+    var _this$props2 = this.props,
+      prefixCls = _this$props2.prefixCls,
+      className = _this$props2.className,
+      children = _this$props2.children,
+      offsetTop = _this$props2.offsetTop,
+      offsetBottom = _this$props2.offsetBottom,
+      target = _this$props2.target,
+      onChange = _this$props2.onChange,
+      resetProps = _objectWithoutPropertiesLoose(_this$props2, _excluded);
     var cls = [className, prefixCls].filter(Boolean).join(' ').trim();
     return /*#__PURE__*/(0,react_jsx_runtime_production_min_namespaceFn().jsx)("div", _extends({}, resetProps, {
       ref: this.getInstance,
@@ -9589,6 +9592,15 @@ function SearchSelect(props) {
     }
   }, [JSON.stringify(value)]);
 
+  // The options of the value can load after it
+  (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => {
+    if (labelInValue || !valueVerify(value)) return;
+    var count = Array.isArray(value) ? value.length : 1;
+    if (selectedValue.length < Math.min(count, valueAmount != null ? valueAmount : count)) {
+      selectedValueChange(value);
+    }
+  }, [props.option]);
+
   // After the effect of the value, which clears the selection when there is none
   (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useEffect)(() => {
     if (!valueVerify(value) && valueVerify(defaultValue)) {
@@ -9609,7 +9621,9 @@ function SearchSelect(props) {
       }
     } else {
       if (Array.isArray(changeValue)) {
-        opts = changeValue.map(v => getSelectOption(option, v)).filter(m => !!m);
+        // A search can remove the options of the selected items
+        var options = [...option, ...selectedValue];
+        opts = changeValue.map(v => getSelectOption(options, v)).filter(m => !!m);
       } else {
         var findResult = getSelectOption(option, changeValue);
         if (findResult) {
