@@ -90,6 +90,10 @@ export default class Container extends React.Component<ContainerProps, Container
                 hasBackdrop={false}
                 isOpen={isOpen}
                 content={description}
+                onClosed={(node) => {
+                  this.closed(key, placement);
+                  (alertProps as AlertProps).onClosed?.(node);
+                }}
               />
             );
           })}
