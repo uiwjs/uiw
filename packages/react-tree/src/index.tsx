@@ -69,9 +69,8 @@ export interface TreeData {
 const isContained = (a: any[], b: any[]) => {
   if (!(a instanceof Array) || !(b instanceof Array)) return false;
   if (a.length < b.length) return false;
-  const aStr = a.toString();
   for (let i = 0, len = b.length; i < len; i += 1) {
-    if (aStr.indexOf(b[i]) === -1) return false;
+    if (!a.includes(b[i])) return false;
   }
   return true;
 };
