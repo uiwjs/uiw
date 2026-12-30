@@ -66,8 +66,9 @@ const Modal: React.ForwardRefExoticComponent<ModalProps & React.RefAttributes<Ov
 
   const [loading, setLoading] = useState(false);
   const cls = [prefixCls, className, type ? `${type}` : null].filter(Boolean).join(' ').trim();
-  function onClose() {
+  function onClose(e: React.MouseEvent<HTMLElement, MouseEvent>) {
     setIsOpen(false);
+    props.onClose && props.onClose(e);
   }
   async function handleCancel(e: React.MouseEvent<HTMLButtonElement, MouseEvent> & MouseEvent) {
     setLoading(true);
