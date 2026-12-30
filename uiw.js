@@ -1989,8 +1989,9 @@ var Modal = /*#__PURE__*/(external_root_React_commonjs2_react_commonjs_react_amd
     loading = _useState2[0],
     setLoading = _useState2[1];
   var cls = [prefixCls, className, type ? "" + type : null].filter(Boolean).join(' ').trim();
-  function onClose() {
+  function onClose(e) {
     setIsOpen(false);
+    props.onClose && props.onClose(e);
   }
   function handleCancel(_x) {
     return _handleCancel.apply(this, arguments);
@@ -7238,7 +7239,7 @@ function Col(props) {
     grow = _props.grow,
     align = _props.align,
     other = react_grid_node_modules_babel_runtime_helpers_esm_objectWithoutPropertiesLoose_objectWithoutPropertiesLoose(_props, Col_excluded);
-  var cls = [prefixCls, className, span ? prefixCls + "-" + span : null, fixed ? prefixCls + "-fixed" : null, align ? prefixCls + "-align-" + align : null, fixed ? prefixCls + "-grow-" + grow : null].filter(Boolean).join(' ').trim();
+  var cls = [prefixCls, className, span ? prefixCls + "-" + span : null, fixed ? prefixCls + "-fixed" : null, align ? prefixCls + "-align-" + align : null, grow ? prefixCls + "-grow-" + grow : null].filter(Boolean).join(' ').trim();
   return /*#__PURE__*/(0,react_jsx_runtime_production_min_namespaceFn().jsx)("div", react_grid_node_modules_babel_runtime_helpers_esm_extends_extends({
     className: cls
   }, other, {
