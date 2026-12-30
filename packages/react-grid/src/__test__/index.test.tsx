@@ -23,4 +23,10 @@ describe('<Grid />', () => {
       expect((tree.children![0] as any).props.style).toEqual({ paddingLeft: 8, paddingRight: 8 });
     }
   });
+
+  it('Should set grow without fixed', () => {
+    const className = (col: JSX.Element) => (TestRenderer.create(col).toJSON() as any).props.className;
+    expect(className(<Col grow={2} />)).toBe('w-col w-col-grow-2');
+    expect(className(<Col fixed />)).toBe('w-col w-col-fixed');
+  });
 });
