@@ -69,7 +69,7 @@ export default function Rate(props: RateProps = {}) {
     }
   }
   function onClick(e: React.MouseEvent<HTMLElement>, key: number) {
-    if (readOnly) return;
+    if (readOnly || disabled) return;
     const currentValue = getValue(e, key);
     setValue(currentValue);
     onChange(currentValue);
@@ -89,7 +89,7 @@ export default function Rate(props: RateProps = {}) {
           .join(' ')
           .trim();
         const props: HTMLSpanProps = {};
-        if (!readOnly) {
+        if (!readOnly && !disabled) {
           props.onClick = (e) => onClick(e, idx);
           props.onMouseMove = (e) => onMouseMove(e, idx);
         }
