@@ -84,8 +84,8 @@ export default function DatePicker(props: DatePickerProps) {
   const [selectPanelDate, setSelectPanelDate] = useState(panelDate);
 
   useEffect(() => {
+    setSelectDate(date);
     if (date) {
-      setSelectDate(date);
       setSelectPanelDate(date);
     }
   }, [date]);
