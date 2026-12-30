@@ -11844,9 +11844,8 @@ var react_tree_esm_excluded = ["prefixCls", "icon", "data", "openKeys", "selecte
 var isContained = (a, b) => {
   if (!(a instanceof Array) || !(b instanceof Array)) return false;
   if (a.length < b.length) return false;
-  var aStr = a.toString();
   for (var i = 0, len = b.length; i < len; i += 1) {
-    if (aStr.indexOf(b[i]) === -1) return false;
+    if (!a.includes(b[i])) return false;
   }
   return true;
 };
