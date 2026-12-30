@@ -1989,9 +1989,8 @@ var Modal = /*#__PURE__*/(external_root_React_commonjs2_react_commonjs_react_amd
     loading = _useState2[0],
     setLoading = _useState2[1];
   var cls = [prefixCls, className, type ? "" + type : null].filter(Boolean).join(' ').trim();
-  function onClose(e) {
+  function onClose() {
     setIsOpen(false);
-    props.onClose && props.onClose(e);
   }
   function handleCancel(_x) {
     return _handleCancel.apply(this, arguments);
@@ -2568,7 +2567,6 @@ var Breadcrumb = /*#__PURE__*/(external_root_React_commonjs2_react_commonjs_reac
   }, other), {
     ref: ref,
     children: (external_root_React_commonjs2_react_commonjs_react_amd_react_default()().Children).map(props.children, element => {
-      if (! /*#__PURE__*/(external_root_React_commonjs2_react_commonjs_react_amd_react_default()().isValidElement)(element)) return element;
       return /*#__PURE__*/(external_root_React_commonjs2_react_commonjs_react_amd_react_default()().cloneElement)(element, Object.assign({
         separator
       }, element.props, {}));
