@@ -1,5 +1,5 @@
 import React from 'react';
-import TestRenderer from 'react-test-renderer';
+import TestRenderer, { act } from 'react-test-renderer';
 import Card from '../';
 
 describe('<Card />', () => {
@@ -22,6 +22,31 @@ describe('<Card />', () => {
     const tree = component.toJSON();
     if (tree && !Array.isArray(tree)) {
       expect(tree.props.className).toBe('w-card');
+    }
+  });
+
+  it('Should update the active class when the active prop changes', () => {
+    let component!: TestRenderer.ReactTestRenderer;
+    act(() => {
+      component = TestRenderer.create(<Card active={false} noHover />);
+    });
+    let tree = component.toJSON();
+    if (tree && !Array.isArray(tree)) {
+      expect(tree.props.className).toBe('w-card w-card-bordered w-card-no-hover');
+    }
+    act(() => {
+      component.update(<Card active noHover />);
+    });
+    tree = component.toJSON();
+    if (tree && !Array.isArray(tree)) {
+      expect(tree.props.className).toBe('w-card w-card-bordered w-card-no-hover active');
+    }
+    act(() => {
+      component.update(<Card active={false} noHover />);
+    });
+    tree = component.toJSON();
+    if (tree && !Array.isArray(tree)) {
+      expect(tree.props.className).toBe('w-card w-card-bordered w-card-no-hover');
     }
   });
 });
