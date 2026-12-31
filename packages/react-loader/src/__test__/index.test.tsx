@@ -30,4 +30,27 @@ describe('<Loader />', () => {
     const component = TestRenderer.create(<Loader fullscreen indicator={<span>spin</span>} />);
     expect(component.root.findByType('span').children).toEqual(['spin']);
   });
+
+  it('Should keep the child className when loading is false', () => {
+    const component = TestRenderer.create(
+      <Loader loading={false}>
+        <div className="mine">内容</div>
+      </Loader>,
+    );
+    const child = component.root.findByProps({ children: '内容' });
+    expect(child.props.className.split(' ')).toEqual(expect.arrayContaining(['mine', 'w-loader-warp']));
+    expect(child.props.className.split(' ')).not.toContain('w-loader-blur');
+  });
+
+  it('Should keep the child className together with loader classes when loading is true', () => {
+    const component = TestRenderer.create(
+      <Loader loading>
+        <div className="mine">内容</div>
+      </Loader>,
+    );
+    const child = component.root.findByProps({ children: '内容' });
+    expect(child.props.className.split(' ')).toEqual(
+      expect.arrayContaining(['mine', 'w-loader-warp', 'w-loader-blur']),
+    );
+  });
 });
