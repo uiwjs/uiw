@@ -5,10 +5,11 @@ import Container, { Placement, ContainerNotifys } from './Container';
 import renderRoot from './renderRoot';
 import './style/index.less';
 
-export interface NotificationCreateProps extends Omit<AlertProps, 'type'> {
+export interface NotificationCreateProps extends Omit<AlertProps, 'type' | 'icon'> {
   placement?: Placement;
   description?: React.ReactNode;
   type?: 'primary' | 'danger' | 'open' | 'success' | 'warning' | 'info' | 'error';
+  icon?: AlertProps['icon'] | false;
   duration?: number;
   key?: string;
   willUnmount?: (props: NotificationCreateProps, notifys: ContainerNotifys) => void;
@@ -33,7 +34,7 @@ function NotificationCreate(options: NotificationCreateProps, type: Notification
     props.placement = 'topRight';
   }
   props.type = type as NotificationCreateProps['type'];
-  if (!props.icon && props.icon !== null) {
+  if (!props.icon && props.icon !== null && props.icon !== false) {
     switch (props.type) {
       case 'success':
         props.icon = 'circle-check';
