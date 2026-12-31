@@ -37,6 +37,50 @@ describe('<BackTop />', () => {
     });
     act(() => component.unmount());
   });
+
+  it('Should scroll to the top and call custom onClick with the event', () => {
+    jest.useFakeTimers();
+    const scrollTo = jest.fn();
+    window.scrollTo = scrollTo;
+    Object.defineProperty(document.documentElement, 'scrollTop', { value: 200, configurable: true });
+    const onClick = jest.fn();
+    const event = { type: 'click' } as React.MouseEvent<HTMLDivElement>;
+    let component!: TestRenderer.ReactTestRenderer;
+    act(() => {
+      component = TestRenderer.create(<BackTop onClick={onClick} offsetTop={0} speed={100} />);
+    });
+    act(() => {
+      window.dispatchEvent(new Event('scroll'));
+    });
+    act(() => {
+      component.root.findByType('div').props.onClick(event);
+      jest.runAllTimers();
+    });
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
+    expect(onClick).toHaveBeenCalledWith(event);
+    act(() => component.unmount());
+    jest.useRealTimers();
+  });
+
+  it('Should call custom onClick without scrolling when clickable is false', () => {
+    jest.useFakeTimers();
+    const scrollTo = jest.fn();
+    window.scrollTo = scrollTo;
+    const onClick = jest.fn();
+    const event = { type: 'click' } as React.MouseEvent<HTMLDivElement>;
+    let component!: TestRenderer.ReactTestRenderer;
+    act(() => {
+      component = TestRenderer.create(<BackTop clickable={false} onClick={onClick} />);
+    });
+    act(() => {
+      component.root.findByType('div').props.onClick(event);
+      jest.runAllTimers();
+    });
+    expect(scrollTo).not.toHaveBeenCalled();
+    expect(onClick).toHaveBeenCalledWith(event);
+    act(() => component.unmount());
+    jest.useRealTimers();
+  });
 });
 
 describe('back-top utils', () => {
