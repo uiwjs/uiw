@@ -57,4 +57,21 @@ describe('<InputNumber />', () => {
     });
     expect(component.root.findByType('input').props.style).toBeUndefined();
   });
+
+  it('Should forward ref to the input element', () => {
+    const ref = React.createRef<HTMLInputElement>();
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    act(() => {
+      root.render(<InputNumber ref={ref} addonAfter="kg" />);
+    });
+    const input = container.querySelector('input');
+    expect(ref.current).toBe(input);
+    expect(ref.current).toBeInstanceOf(HTMLInputElement);
+    act(() => {
+      root.unmount();
+    });
+    container.remove();
+  });
 });

@@ -49,6 +49,7 @@ export default React.forwardRef<HTMLInputElement, InputNumberProps>((props, ref)
 
   return (
     <Input
+      ref={ref}
       {...otherProps}
       className={cls}
       type="number"
