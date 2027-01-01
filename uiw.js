@@ -8037,7 +8037,7 @@ var react_loader_esm_excluded = ["prefixCls", "className", "size", "loading", "t
     className: cls
   }, otherProps, {
     children: [(loading || fullscreen) && tipsView, children && /*#__PURE__*/(external_root_React_commonjs2_react_commonjs_react_amd_react_default()().cloneElement)(children, Object.assign({}, children.props, {
-      className: [prefixCls + "-warp", loading ? prefixCls + "-blur" : null].filter(Boolean).join(' ').trim()
+      className: [children.props && children.props.className, prefixCls + "-warp", loading ? prefixCls + "-blur" : null].filter(Boolean).join(' ').trim()
     }))]
   }));
 });
