@@ -8513,7 +8513,7 @@ function NotificationCreate(options, type) {
     props.placement = 'topRight';
   }
   props.type = type;
-  if (!props.icon && props.icon !== null) {
+  if (!props.icon && props.icon !== null && props.icon !== false) {
     switch (props.type) {
       case 'success':
         props.icon = 'circle-check';
@@ -10330,6 +10330,14 @@ function Slider(props) {
     var newData = [...arrValue];
     var val1 = newData[0];
     var val2 = newData[1];
+    if (val1 === val2) {
+      if (val < val1) {
+        newData[0] = val;
+      } else if (val > val2) {
+        newData[1] = val;
+      }
+      return newData;
+    }
     if (val1 < val2 && val1 > val || val1 > val2 && val1 < val) {
       newData[0] = val;
     }
