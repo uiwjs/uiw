@@ -74,7 +74,14 @@ export default (props: LoaderProps = {}) => {
         React.cloneElement(
           children,
           Object.assign({}, children.props, {
-            className: [`${prefixCls}-warp`, loading ? `${prefixCls}-blur` : null].filter(Boolean).join(' ').trim(),
+            className: [
+              children.props && children.props.className,
+              `${prefixCls}-warp`,
+              loading ? `${prefixCls}-blur` : null,
+            ]
+              .filter(Boolean)
+              .join(' ')
+              .trim(),
           }),
         )}
     </div>
