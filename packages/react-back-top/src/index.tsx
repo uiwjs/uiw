@@ -38,6 +38,7 @@ export default React.forwardRef<HTMLDivElement, BackTopProps>((props, ref) => {
     speed = 100,
     showBelow = 1,
     clickable = true,
+    onClick,
     ...other
   } = props;
   const topShowBelow = !fixed ? 0 : showBelow || 0;
@@ -70,7 +71,15 @@ export default React.forwardRef<HTMLDivElement, BackTopProps>((props, ref) => {
     }
   }
   return (
-    <div onClick={() => clickable && scrollToTop()} className={cls} {...other} ref={ref}>
+    <div
+      onClick={(e) => {
+        clickable && scrollToTop();
+        onClick && onClick(e);
+      }}
+      className={cls}
+      {...other}
+      ref={ref}
+    >
       {content}
       {typeof children !== 'function' ? children : children({ percent, current, scrollToTop: scrollToTop })}
     </div>
