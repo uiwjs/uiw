@@ -88,4 +88,48 @@ describe('<Slider />', () => {
     });
     container.remove();
   });
+
+  it('Should move the upper handle when clicking above equal range handles', () => {
+    const onChange = jest.fn();
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    act(() => {
+      root.render(<Slider value={[20, 20]} min={0} max={100} onChange={onChange} />);
+    });
+    const slider = container.querySelector('.w-slider') as HTMLDivElement;
+    slider.getBoundingClientRect = () =>
+      ({ x: 0, y: 0, left: 0, top: 0, width: 100, height: 20, right: 100, bottom: 20, toJSON: () => {} }) as DOMRect;
+    Object.defineProperty(slider, 'clientWidth', { value: 100, configurable: true });
+    act(() => {
+      slider.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 60, clientY: 0 }));
+    });
+    expect(onChange).toHaveBeenCalledWith([20, 60]);
+    act(() => {
+      root.unmount();
+    });
+    container.remove();
+  });
+
+  it('Should move the lower handle when clicking below equal range handles', () => {
+    const onChange = jest.fn();
+    const container = document.createElement('div');
+    document.body.appendChild(container);
+    const root = createRoot(container);
+    act(() => {
+      root.render(<Slider value={[20, 20]} min={0} max={100} onChange={onChange} />);
+    });
+    const slider = container.querySelector('.w-slider') as HTMLDivElement;
+    slider.getBoundingClientRect = () =>
+      ({ x: 0, y: 0, left: 0, top: 0, width: 100, height: 20, right: 100, bottom: 20, toJSON: () => {} }) as DOMRect;
+    Object.defineProperty(slider, 'clientWidth', { value: 100, configurable: true });
+    act(() => {
+      slider.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 10, clientY: 0 }));
+    });
+    expect(onChange).toHaveBeenCalledWith([10, 20]);
+    act(() => {
+      root.unmount();
+    });
+    container.remove();
+  });
 });

@@ -73,6 +73,14 @@ export default function Slider(props: SliderProps) {
     const newData = [...arrValue];
     const val1 = newData[0];
     const val2 = newData[1];
+    if (val1 === val2) {
+      if (val < val1) {
+        newData[0] = val as number;
+      } else if (val > val2) {
+        newData[1] = val as number;
+      }
+      return newData;
+    }
     if ((val1 < val2 && val1 > val) || (val1 > val2 && val1 < val)) {
       newData[0] = val as number;
     }
