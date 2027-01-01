@@ -40,7 +40,7 @@ export default React.forwardRef<HTMLDivElement, CardProps>((props, ref) => {
         .filter(Boolean)
         .join(' ')
         .trim(),
-    [prefixCls, className, bordered, noHover],
+    [prefixCls, className, bordered, noHover, active],
   );
 
   return (
