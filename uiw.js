@@ -2340,7 +2340,7 @@ function getScrollPercent(offsetTop) {
 ;// ../react-back-top/esm/index.js
 
 
-var react_back_top_esm_excluded = ["prefixCls", "className", "content", "children", "offsetTop", "fixed", "speed", "showBelow", "clickable"];
+var react_back_top_esm_excluded = ["prefixCls", "className", "content", "children", "offsetTop", "fixed", "speed", "showBelow", "clickable", "onClick"];
 
 
 
@@ -2361,6 +2361,7 @@ var react_back_top_esm_excluded = ["prefixCls", "className", "content", "childre
     showBelow = _props$showBelow === void 0 ? 1 : _props$showBelow,
     _props$clickable = props.clickable,
     clickable = _props$clickable === void 0 ? true : _props$clickable,
+    _onClick = props.onClick,
     other = react_back_top_node_modules_babel_runtime_helpers_esm_objectWithoutPropertiesLoose_objectWithoutPropertiesLoose(props, react_back_top_esm_excluded);
   var topShowBelow = !fixed ? 0 : showBelow || 0;
   var _useState = (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useState)(0),
@@ -2387,7 +2388,10 @@ var react_back_top_esm_excluded = ["prefixCls", "className", "content", "childre
     }
   }
   return /*#__PURE__*/(0,react_jsx_runtime_production_min_namespaceFn().jsxs)("div", react_back_top_node_modules_babel_runtime_helpers_esm_extends_extends({
-    onClick: () => clickable && scrollToTop(),
+    onClick: e => {
+      clickable && scrollToTop();
+      _onClick && _onClick(e);
+    },
     className: cls
   }, other, {
     ref: ref,
