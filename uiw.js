@@ -3675,7 +3675,9 @@ var InputNumber_excluded = ["className", "min", "max", "step", "overLimitColor",
   var inputStyle = (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useMemo)(() => isOverLimit ? {
     color: overLimitColor == null ? void 0 : overLimitColor.toString()
   } : undefined, [isOverLimit]);
-  return /*#__PURE__*/(0,react_jsx_runtime_production_min_namespaceFn().jsx)(react_input_esm, react_input_node_modules_babel_runtime_helpers_esm_extends_extends({}, otherProps, {
+  return /*#__PURE__*/(0,react_jsx_runtime_production_min_namespaceFn().jsx)(react_input_esm, react_input_node_modules_babel_runtime_helpers_esm_extends_extends({
+    ref: ref
+  }, otherProps, {
     className: cls,
     type: "number",
     inputStyle: inputStyle,
