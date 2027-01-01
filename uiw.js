@@ -4551,7 +4551,7 @@ var react_card_esm_excluded = ["prefixCls", "className", "title", "extra", "foot
     bodyClassName = props.bodyClassName,
     children = props.children,
     resetProps = react_card_node_modules_babel_runtime_helpers_esm_objectWithoutPropertiesLoose_objectWithoutPropertiesLoose(props, react_card_esm_excluded);
-  var cls = (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useMemo)(() => [prefixCls, className, bordered ? prefixCls + "-bordered" : null, noHover ? prefixCls + "-no-hover" : null, active ? 'active' : null].filter(Boolean).join(' ').trim(), [prefixCls, className, bordered, noHover]);
+  var cls = (0,external_root_React_commonjs2_react_commonjs_react_amd_react_namespaceFn().useMemo)(() => [prefixCls, className, bordered ? prefixCls + "-bordered" : null, noHover ? prefixCls + "-no-hover" : null, active ? 'active' : null].filter(Boolean).join(' ').trim(), [prefixCls, className, bordered, noHover, active]);
   return /*#__PURE__*/(0,react_jsx_runtime_production_min_namespaceFn().jsxs)("div", react_card_node_modules_babel_runtime_helpers_esm_extends_extends({}, resetProps, {
     className: cls,
     ref: ref,
